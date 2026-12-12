@@ -72,14 +72,16 @@
         $uri = service('uri')->getPath();
         $navItems = [
           ['route' => 'admin/dashboard', 'label' => 'Dashboard', 'icon' => 'layout-dashboard', 'badge' => null],
-          ['route' => 'admin/custom-lists', 'label' => 'Custom List Studio', 'icon' => 'file-text', 'badge' => 'New'],
+          ['route' => 'admin/custom-lists', 'label' => 'Custom Enquiries', 'icon' => 'phone-call', 'badge' => 'Calls'],
           ['route' => 'admin/orders', 'label' => 'Orders & Fulfillment', 'icon' => 'shopping-bag', 'badge' => null],
           ['route' => 'admin/pujas', 'label' => 'Puja Kits Catalog', 'icon' => 'box', 'badge' => null],
           ['route' => 'admin/samagri', 'label' => 'Add-on Samagri', 'icon' => 'layers', 'badge' => null],
           ['route' => 'admin/kriya-karma', 'label' => 'Other Kriya Karma', 'icon' => 'flame', 'badge' => null],
+          ['route' => 'admin/referrals', 'label' => 'Referral & Discounts', 'icon' => 'ticket', 'badge' => null],
           ['route' => 'admin/translations', 'label' => 'Bilingual CMS (EN/BN)', 'icon' => 'languages', 'badge' => null],
           ['route' => 'admin/utilities', 'label' => 'Panjika & Calendar', 'icon' => 'calendar', 'badge' => null],
-          ['route' => 'admin/settings', 'label' => 'Settings & Pincodes', 'icon' => 'settings', 'badge' => null],
+          ['route' => 'admin/pincodes', 'label' => 'Pincodes & Delivery', 'icon' => 'map-pin', 'badge' => null],
+          ['route' => 'admin/settings', 'label' => 'Store Settings', 'icon' => 'settings', 'badge' => null],
         ];
       ?>
 

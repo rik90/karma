@@ -36,6 +36,7 @@ class VerifyKarma extends BaseCommand
             'bengali_calendar_events'=> 'Bengali Calendar Events',
             'pincodes'               => 'Serviceable Pincodes',
             'coupons'                => 'Discount Coupons',
+            'referral_codes'         => 'Referral & Purohit Codes',
             'orders'                 => 'Orders'
         ];
 
@@ -131,8 +132,12 @@ class VerifyKarma extends BaseCommand
             'admin/kriya_karma',
             'admin/translations',
             'admin/utilities',
+            'admin/referrals',
+            'admin/pincodes',
             'admin/settings',
-            'admin/invoice'
+            'admin/invoice',
+            'frontend/landing',
+            'frontend/policy'
         ];
 
         foreach ($views as $v) {

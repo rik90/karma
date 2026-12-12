@@ -18,6 +18,7 @@ class CustomListController extends BaseApiController
         $customerName  = trim($this->request->getPost('customer_name') ?? '');
         $customerPhone = trim($this->request->getPost('customer_phone') ?? '');
         $pincode       = trim($this->request->getPost('delivery_pincode') ?? '');
+        $purpose       = trim($this->request->getPost('purpose') ?? '');
         $deliveryDate  = $this->request->getPost('preferred_delivery_date');
         $notes         = $this->request->getPost('customer_notes');
 
@@ -45,12 +46,13 @@ class CustomListController extends BaseApiController
         $authUser = $this->getAuthUser();
         $userId = $authUser ? $authUser['user_id'] : null;
 
-        // Insert master custom_lists record
+        // Insert master custom_lists enquiry record
         $listData = [
             'user_id'                 => $userId,
             'customer_name'           => $customerName,
             'customer_phone'          => $customerPhone,
             'delivery_pincode'        => $pincode,
+            'purpose'                 => $purpose !== '' ? $purpose : null,
             'preferred_delivery_date' => !empty($deliveryDate) ? $deliveryDate : null,
             'customer_notes'          => $notes,
             'status'                  => 'submitted',
@@ -93,12 +95,13 @@ class CustomListController extends BaseApiController
         }
 
         $successMsg = ($lang === 'bn')
-            ? 'আপনার পূজার ফর্দ সফলভাবে জমা নেওয়া হয়েছে। আমাদের পুরোহিত মহাশয় ও কর্ম টিম শীঘ্রই আপনার ফর্দ যাচাই করে মূল্য জানাবে।'
-            : 'Your custom puja list has been received. Our Purohit & Karma team will review and send you a quotation shortly.';
+            ? 'আপনার দশকর্মা ফর্দ সফলভাবে জমা নেওয়া হয়েছে। আমাদের প্রতিনিধি শীঘ্রই সামগ্রীর প্রাপ্যতা ও মূল্য জানিয়ে আপনার সাথে যোগাযোগ করবেন।'
+            : 'Your Dashakarma enquiry has been received. Our executive will contact you shortly with item availability and price details.';
 
         return $this->respondSuccess([
             'custom_list_id'    => $customListId,
             'status'            => 'submitted',
+            'purpose'           => $purpose !== '' ? $purpose : null,
             'customer_name'     => $customerName,
             'customer_phone'    => $customerPhone,
             'files_count'       => count($savedAttachments),

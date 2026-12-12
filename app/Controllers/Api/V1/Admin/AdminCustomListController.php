@@ -6,8 +6,11 @@ use App\Controllers\Api\BaseApiController;
 
 class AdminCustomListController extends BaseApiController
 {
+    private array $validEnquiryStatuses = ['submitted', 'reviewing', 'quoted', 'approved', 'rejected'];
+
     /**
      * GET /api/v1/admin/custom-lists
+     * Lists Custom Dashakarma Enquiries (strictly separated from Orders).
      */
     public function index()
     {
@@ -28,7 +31,7 @@ class AdminCustomListController extends BaseApiController
                 ->getResultArray();
         }
 
-        return $this->respondSuccess($lists, 'Custom lists retrieved');
+        return $this->respondSuccess($lists, 'Custom enquiries retrieved');
     }
 
     /**
@@ -36,11 +39,15 @@ class AdminCustomListController extends BaseApiController
      */
     public function show($id = null)
     {
-        if (!$id) return $this->respondError('Custom list ID required', 400);
+        if (!$id) {
+            return $this->respondError('Enquiry ID required', 400);
+        }
 
         $db = \Config\Database::connect();
-        $list = $db->table('custom_lists')->where('id', (int)$id)->get()->getRowArray();
-        if (!$list) return $this->respondError('Custom list not found', 404);
+        $list = $db->table('custom_lists')->where('id', (int)$id)->where('deleted_at', null)->get()->getRowArray();
+        if (!$list) {
+            return $this->respondError('Custom enquiry not found', 404);
+        }
 
         $list['attachments'] = $db->table('custom_list_attachments')
             ->where('custom_list_id', $list['id'])
@@ -54,61 +61,77 @@ class AdminCustomListController extends BaseApiController
             ->get()
             ->getResultArray();
 
-        return $this->respondSuccess($list, 'Custom list loaded');
+        return $this->respondSuccess($list, 'Custom enquiry loaded');
     }
 
     /**
      * POST /api/v1/admin/custom-lists/:id/quote
-     * Build itemized quotation for customer handwritten list
+     * Saves executive availability, pricing breakdown, call notes, and callback status.
      */
     public function saveQuote($id = null)
     {
-        if (!$id) return $this->respondError('Custom list ID required', 400);
+        if (!$id) {
+            return $this->respondError('Enquiry ID required', 400);
+        }
 
         $input = $this->request->getJSON(true) ?? $this->request->getPost();
         $items = $input['items'] ?? [];
         $deliveryFee = (float)($input['delivery_fee'] ?? 0.00);
-        $adminNotes  = trim($input['admin_notes'] ?? '');
+        $adminNotes  = trim((string)($input['admin_notes'] ?? ''));
+        $nextStatus  = trim((string)($input['status'] ?? 'quoted'));
+
+        if (!in_array($nextStatus, $this->validEnquiryStatuses, true)) {
+            $nextStatus = 'quoted';
+        }
 
         if (empty($items) || !is_array($items)) {
-            return $this->respondError('At least one quote line item is required', 422);
+            return $this->respondError('At least one availability/price item is required', 422);
         }
 
         $db = \Config\Database::connect();
-        $list = $db->table('custom_lists')->where('id', (int)$id)->get()->getRowArray();
-        if (!$list) return $this->respondError('Custom list not found', 404);
+        $list = $db->table('custom_lists')->where('id', (int)$id)->where('deleted_at', null)->get()->getRowArray();
+        if (!$list) {
+            return $this->respondError('Custom enquiry not found', 404);
+        }
 
-        // Clear existing quote items
         $db->table('custom_list_quote_items')->where('custom_list_id', $list['id'])->delete();
 
         $subtotal = 0.00;
         $savedItems = [];
         $sortOrder = 1;
+        $validAvailability = ['available', 'out_of_stock', 'substitute'];
 
         foreach ($items as $item) {
-            $nameEn    = trim($item['item_name_en'] ?? '');
-            $nameBn    = trim($item['item_name_bn'] ?? '');
-            $qty       = max(0.1, (float)($item['quantity'] ?? 1.0));
-            $unitPrice = max(0.0, (float)($item['unit_price'] ?? 0.0));
-            $unitLabelEn = trim($item['unit_label_en'] ?? 'pack');
-            $unitLabelBn = trim($item['unit_label_bn'] ?? 'প্যাক');
+            $nameEn       = trim((string)($item['item_name_en'] ?? ''));
+            $nameBn       = trim((string)($item['item_name_bn'] ?? ''));
+            $qty          = max(0.1, (float)($item['quantity'] ?? 1.0));
+            $unitPrice    = max(0.0, (float)($item['unit_price'] ?? 0.0));
+            $unitLabelEn  = trim((string)($item['unit_label_en'] ?? 'pack'));
+            $unitLabelBn  = trim((string)($item['unit_label_bn'] ?? 'প্যাক'));
+            $availability = trim((string)($item['availability_status'] ?? 'available'));
+            if (!in_array($availability, $validAvailability, true)) {
+                $availability = 'available';
+            }
 
-            if (empty($nameEn)) continue;
+            if ($nameEn === '') {
+                continue;
+            }
 
-            $lineTotal = round($qty * $unitPrice, 2);
+            $lineTotal = ($availability === 'out_of_stock') ? 0.00 : round($qty * $unitPrice, 2);
             $subtotal += $lineTotal;
 
             $row = [
-                'custom_list_id' => $list['id'],
-                'item_name_en'   => $nameEn,
-                'item_name_bn'   => $nameBn ?: $nameEn,
-                'quantity'       => $qty,
-                'unit_label_en'  => $unitLabelEn,
-                'unit_label_bn'  => $unitLabelBn,
-                'unit_price'     => $unitPrice,
-                'total_price'    => $lineTotal,
-                'sort_order'     => $sortOrder++,
-                'created_at'     => date('Y-m-d H:i:s'),
+                'custom_list_id'      => $list['id'],
+                'item_name_en'        => $nameEn,
+                'item_name_bn'        => $nameBn ?: $nameEn,
+                'quantity'            => $qty,
+                'unit_label_en'       => $unitLabelEn,
+                'unit_label_bn'       => $unitLabelBn,
+                'availability_status' => $availability,
+                'unit_price'          => $unitPrice,
+                'total_price'         => $lineTotal,
+                'sort_order'          => $sortOrder++,
+                'created_at'          => date('Y-m-d H:i:s'),
             ];
 
             $db->table('custom_list_quote_items')->insert($row);
@@ -116,103 +139,108 @@ class AdminCustomListController extends BaseApiController
             $savedItems[] = $row;
         }
 
-        $grandTotal = $subtotal + $deliveryFee;
+        $grandTotal = $subtotal + max(0.0, $deliveryFee);
+        $now = date('Y-m-d H:i:s');
 
-        // Update master list status & totals
         $authAdmin = $this->getAuthAdmin();
-        $adminId   = $authAdmin ? $authAdmin['admin_id'] : null;
+        $adminId   = $authAdmin ? $authAdmin['admin_id'] : (session()->get('admin_id') ?: null);
 
-        $db->table('custom_lists')->where('id', $list['id'])->update([
-            'status'               => 'quoted',
+        $updateData = [
+            'status'               => $nextStatus,
             'admin_notes'          => $adminNotes,
             'quote_subtotal'       => round($subtotal, 2),
-            'quote_delivery_fee'   => round($deliveryFee, 2),
+            'quote_delivery_fee'   => round(max(0.0, $deliveryFee), 2),
             'quote_total'          => round($grandTotal, 2),
             'quote_expires_at'     => date('Y-m-d H:i:s', strtotime('+48 hours')),
             'reviewed_by_admin_id' => $adminId,
-            'reviewed_at'          => date('Y-m-d H:i:s'),
-            'updated_at'           => date('Y-m-d H:i:s'),
-        ]);
+            'reviewed_at'          => $now,
+            'updated_at'           => $now,
+        ];
+
+        if (in_array($nextStatus, ['quoted', 'approved'], true) && empty($list['contacted_at'])) {
+            $updateData['contacted_at'] = $now;
+        }
+
+        $db->table('custom_lists')->where('id', $list['id'])->update($updateData);
 
         return $this->respondSuccess([
             'custom_list_id' => $list['id'],
-            'status'         => 'quoted',
+            'status'         => $nextStatus,
             'quote_subtotal' => round($subtotal, 2),
-            'delivery_fee'   => round($deliveryFee, 2),
+            'delivery_fee'   => round(max(0.0, $deliveryFee), 2),
             'quote_total'    => round($grandTotal, 2),
             'items'          => $savedItems,
-        ], 'Quotation generated and sent to customer');
+        ], 'Enquiry availability & price estimate saved');
     }
 
     /**
-     * POST /api/v1/admin/custom-lists/:id/convert-to-order
-     * Convert an approved custom list quote into an active confirmed order
+     * PUT /api/v1/admin/custom-lists/:id/status
+     * Updates executive callback status & notes without mixing into Orders.
      */
-    public function convertToOrder($id = null)
+    public function updateStatus($id = null)
     {
-        if (!$id) return $this->respondError('Custom list ID required', 400);
+        if (!$id) {
+            return $this->respondError('Enquiry ID required', 400);
+        }
+
+        $input = $this->request->getJSON(true) ?? $this->request->getRawInput();
+        $status = trim((string)($input['status'] ?? ''));
+        if (!in_array($status, $this->validEnquiryStatuses, true)) {
+            return $this->respondError('Invalid enquiry status', 422);
+        }
 
         $db = \Config\Database::connect();
-        $list = $db->table('custom_lists')->where('id', (int)$id)->get()->getRowArray();
-        if (!$list) return $this->respondError('Custom list not found', 404);
-
-        if (!in_array($list['status'], ['quoted', 'approved'])) {
-            return $this->respondError('Cannot convert list: quotation must be prepared first', 400);
+        $list = $db->table('custom_lists')->where('id', (int)$id)->where('deleted_at', null)->get()->getRowArray();
+        if (!$list) {
+            return $this->respondError('Custom enquiry not found', 404);
         }
 
-        $orderNumber = 'KM-CL-' . date('Ymd') . '-' . mt_rand(100, 999);
-        $orderData = [
-            'order_number'          => $orderNumber,
-            'user_id'               => $list['user_id'],
-            'custom_list_id'        => $list['id'],
-            'customer_name'         => $list['customer_name'],
-            'customer_phone'        => $list['customer_phone'],
-            'delivery_address'      => "Pincode: {$list['delivery_pincode']}",
-            'delivery_pincode'      => $list['delivery_pincode'],
-            'delivery_city'         => 'Kolkata',
-            'subtotal'              => (float)($list['quote_subtotal'] ?? 0),
-            'delivery_fee'          => (float)($list['quote_delivery_fee'] ?? 0),
-            'grand_total'           => (float)($list['quote_total'] ?? 0),
-            'payment_method'        => 'cod',
-            'payment_status'        => 'pending',
-            'order_status'          => 'confirmed',
-            'estimated_delivery_at' => date('Y-m-d H:i:s', strtotime('+2 days')),
-            'customer_notes'        => $list['customer_notes'],
-            'created_at'            => date('Y-m-d H:i:s'),
-            'updated_at'            => date('Y-m-d H:i:s'),
+        $now = date('Y-m-d H:i:s');
+        $authAdmin = $this->getAuthAdmin();
+        $adminId   = $authAdmin ? $authAdmin['admin_id'] : (session()->get('admin_id') ?: null);
+
+        $update = [
+            'status'               => $status,
+            'reviewed_by_admin_id' => $adminId,
+            'reviewed_at'          => $now,
+            'updated_at'           => $now,
         ];
 
-        $db->table('orders')->insert($orderData);
-        $orderId = $db->insertID();
-
-        // Transfer quote items into order items
-        $quoteItems = $db->table('custom_list_quote_items')->where('custom_list_id', $list['id'])->get()->getResultArray();
-        foreach ($quoteItems as $qi) {
-            $db->table('order_items')->insert([
-                'order_id'        => $orderId,
-                'item_type'       => 'custom_list_quote',
-                'reference_id'    => $qi['id'],
-                'item_name_en'    => $qi['item_name_en'],
-                'item_name_bn'    => $qi['item_name_bn'],
-                'unit_price'      => $qi['unit_price'],
-                'quantity'        => $qi['quantity'],
-                'unit_label_en'   => $qi['unit_label_en'],
-                'unit_label_bn'   => $qi['unit_label_bn'],
-                'subtotal_price'  => $qi['total_price'],
-                'created_at'      => date('Y-m-d H:i:s'),
-            ]);
+        if (isset($input['admin_notes'])) {
+            $update['admin_notes'] = trim((string)$input['admin_notes']);
+        }
+        if (in_array($status, ['quoted', 'approved', 'rejected'], true) && empty($list['contacted_at'])) {
+            $update['contacted_at'] = $now;
         }
 
-        // Update list status to converted
+        $db->table('custom_lists')->where('id', $list['id'])->update($update);
+
+        return $this->respondSuccess([
+            'custom_list_id' => $list['id'],
+            'status'         => $status,
+        ], 'Enquiry status updated');
+    }
+
+    /**
+     * DELETE /api/v1/admin/custom-lists/:id
+     */
+    public function delete($id = null)
+    {
+        if (!$id) {
+            return $this->respondError('Enquiry ID required', 400);
+        }
+
+        $db = \Config\Database::connect();
+        $list = $db->table('custom_lists')->where('id', (int)$id)->where('deleted_at', null)->get()->getRowArray();
+        if (!$list) {
+            return $this->respondError('Custom enquiry not found', 404);
+        }
+
         $db->table('custom_lists')->where('id', $list['id'])->update([
-            'status'     => 'converted_to_order',
+            'deleted_at' => date('Y-m-d H:i:s'),
             'updated_at' => date('Y-m-d H:i:s'),
         ]);
 
-        return $this->respondSuccess([
-            'order_id'     => $orderId,
-            'order_number' => $orderNumber,
-            'grand_total'  => (float)$orderData['grand_total'],
-        ], 'Custom list converted into order');
+        return $this->respondSuccess(['id' => (int)$id], 'Custom enquiry removed');
     }
 }

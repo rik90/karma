@@ -33,17 +33,17 @@
     </div>
   </div>
 
-  <!-- Custom Lists Card -->
+  <!-- Custom Enquiries Card -->
   <div class="bg-white p-5 rounded-xl border border-karma-border shadow-xs flex items-center justify-between">
     <div>
-      <div class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Custom Lists</div>
+      <div class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Custom Enquiries</div>
       <div class="text-2xl font-bold text-gray-900 mt-1"><?= $stats['pending_custom_lists'] ?></div>
       <div class="text-xs text-karma-crimson mt-1 font-medium">
-        Awaiting Purohit Quote
+        Awaiting Executive Call
       </div>
     </div>
     <div class="w-12 h-12 rounded-xl bg-rose-50 text-karma-crimson flex items-center justify-center">
-      <i data-lucide="file-text" class="w-6 h-6"></i>
+      <i data-lucide="phone-call" class="w-6 h-6"></i>
     </div>
   </div>
 
@@ -130,20 +130,20 @@
   <!-- Right Column: Pending Custom Lists & Quick Actions (1 span) -->
   <div class="space-y-6">
     
-    <!-- Pending Custom Lists -->
+    <!-- Pending Custom Enquiries -->
     <div class="bg-white rounded-xl border border-karma-border shadow-xs overflow-hidden">
       <div class="p-5 border-b border-gray-100 flex items-center justify-between">
         <div class="font-bold text-gray-900 flex items-center gap-2">
-          <i data-lucide="image" class="w-4 h-4 text-karma-crimson"></i>
-          <span>Pending Custom Lists</span>
+          <i data-lucide="phone-call" class="w-4 h-4 text-karma-crimson"></i>
+          <span>Pending Custom Enquiries</span>
         </div>
-        <a href="<?= site_url('admin/custom-lists') ?>" class="text-xs text-karma-crimson hover:underline font-medium">Studio &rarr;</a>
+        <a href="<?= site_url('admin/custom-lists') ?>" class="text-xs text-karma-crimson hover:underline font-medium">All Enquiries &rarr;</a>
       </div>
 
       <div class="p-4 space-y-3">
         <?php if (empty($pendingLists)): ?>
           <div class="text-center py-6 text-xs text-gray-400">
-            No pending custom lists at this moment.
+            No pending custom enquiries at this moment.
           </div>
         <?php else: ?>
           <?php foreach ($pendingLists as $cl): ?>
@@ -153,7 +153,7 @@
                 <div class="text-[11px] text-gray-500">Pincode: <?= esc($cl['delivery_pincode']) ?> | <?= esc($cl['customer_phone']) ?></div>
               </div>
               <a href="<?= site_url('admin/custom-lists') ?>" class="px-2.5 py-1.5 bg-karma-crimson text-white rounded text-xs font-medium hover:bg-karma-darkRed transition shadow-xs">
-                Build Quote
+                Review &amp; Call
               </a>
             </div>
           <?php endforeach; ?>

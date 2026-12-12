@@ -97,7 +97,7 @@ class AdminPanelController extends BaseController
 
     /**
      * GET /admin/custom-lists
-     * Custom List Studio: View uploads, build itemized quotation, convert to order
+     * Custom Dashakarma Enquiries: Executive views uploaded photo/PDF, calls customer with availability & prices (Separate from Orders)
      */
     public function customLists()
     {
@@ -112,9 +112,15 @@ class AdminPanelController extends BaseController
         }
         $lists = $builder->get()->getResultArray();
 
+        $pincodesMap = [];
+        foreach ($db->table('pincodes')->get()->getResultArray() as $pin) {
+            $pincodesMap[$pin['pincode']] = $pin;
+        }
+
         foreach ($lists as &$l) {
             $l['attachments'] = $db->table('custom_list_attachments')->where('custom_list_id', $l['id'])->get()->getResultArray();
             $l['quote_items'] = $db->table('custom_list_quote_items')->where('custom_list_id', $l['id'])->get()->getResultArray();
+            $l['pincode_info'] = $pincodesMap[$l['delivery_pincode']] ?? null;
         }
 
         $samagriItems = $db->table('samagri_items')->where('is_active', 1)->orderBy('name_en', 'ASC')->get()->getResultArray();
@@ -123,7 +129,7 @@ class AdminPanelController extends BaseController
             'lists'        => $lists,
             'samagriItems' => $samagriItems,
             'currentStatus'=> $status,
-            'title'        => 'Custom Puja List Studio'
+            'title'        => 'Custom Dashakarma Enquiries'
         ]);
     }
 
@@ -236,18 +242,22 @@ class AdminPanelController extends BaseController
 
     /**
      * GET /admin/orders
-     * Order Fulfillment Center
+     * Prepaid Order Fulfillment Center
      */
     public function orders()
     {
         if ($redirect = $this->checkAuth()) return $redirect;
 
         $db = \Config\Database::connect();
-        $status = $this->request->getGet('status');
+        $status  = $this->request->getGet('status');
+        $pincode = trim((string)($this->request->getGet('pincode') ?? ''));
 
         $builder = $db->table('orders')->where('deleted_at', null)->orderBy('id', 'DESC');
         if ($status) {
             $builder->where('order_status', $status);
+        }
+        if ($pincode !== '') {
+            $builder->where('delivery_pincode', $pincode);
         }
 
         $orders = $builder->get()->getResultArray();
@@ -256,10 +266,35 @@ class AdminPanelController extends BaseController
             $o['history'] = $db->table('order_status_history')->where('order_id', $o['id'])->orderBy('id', 'ASC')->get()->getResultArray();
         }
 
+        $orderPincodes = array_values(array_unique(array_filter(array_column(
+            $db->table('orders')->select('delivery_pincode')->where('deleted_at', null)->get()->getResultArray(),
+            'delivery_pincode'
+        ))));
+        sort($orderPincodes);
+
         return view('admin/orders', [
-            'orders'        => $orders,
-            'currentStatus' => $status,
-            'title'         => 'Order Fulfillment Center'
+            'orders'         => $orders,
+            'currentStatus'  => $status,
+            'currentPincode' => $pincode,
+            'orderPincodes'  => $orderPincodes,
+            'title'          => 'Prepaid Orders & Fulfillment'
+        ]);
+    }
+
+    /**
+     * GET /admin/referrals
+     * Purohit / Partner Referral Codes & Customer Discount Rules Manager
+     */
+    public function referrals()
+    {
+        if ($redirect = $this->checkAuth()) return $redirect;
+
+        $db = \Config\Database::connect();
+        $referrals = $db->table('referral_codes')->orderBy('id', 'DESC')->get()->getResultArray();
+
+        return view('admin/referrals', [
+            'referrals' => $referrals,
+            'title'     => 'Referral & Discount Codes'
         ]);
     }
 
@@ -318,8 +353,43 @@ class AdminPanelController extends BaseController
     }
 
     /**
+     * GET /admin/pincodes
+     * Delivery Pincodes & Corresponding Delivery Charges Manager
+     */
+    public function pincodes()
+    {
+        if ($redirect = $this->checkAuth()) return $redirect;
+
+        $db = \Config\Database::connect();
+        $pincodes = $db->table('pincodes')->orderBy('pincode', 'ASC')->get()->getResultArray();
+
+        $settingsRows = $db->table('app_settings')
+            ->whereIn('setting_key', ['base_delivery_fee', 'min_order_free_delivery'])
+            ->get()
+            ->getResultArray();
+
+        $storeDefaults = [
+            'base_delivery_fee'       => 49.00,
+            'min_order_free_delivery' => 999.00,
+        ];
+        foreach ($settingsRows as $row) {
+            $storeDefaults[$row['setting_key']] = (float)$row['setting_value'];
+        }
+
+        $cities = array_values(array_unique(array_filter(array_column($pincodes, 'city'))));
+        sort($cities);
+
+        return view('admin/pincodes', [
+            'pincodes'      => $pincodes,
+            'cities'        => $cities,
+            'storeDefaults' => $storeDefaults,
+            'title'         => 'Pincodes & Delivery Charges'
+        ]);
+    }
+
+    /**
      * GET /admin/settings
-     * Serviceable Pincodes & Global Configurations
+     * Store Configurations & Pincode Overview
      */
     public function settings()
     {
@@ -332,7 +402,7 @@ class AdminPanelController extends BaseController
         return view('admin/settings', [
             'settings' => $settings,
             'pincodes' => $pincodes,
-            'title'    => 'Settings & Serviceable Pincodes'
+            'title'    => 'Store Settings'
         ]);
     }
 }

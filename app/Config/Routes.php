@@ -4,10 +4,12 @@ use CodeIgniter\Router\RouteCollection;
 
 /** @var RouteCollection $routes */
 
-// Root Redirect to Admin Login or Swagger
-$routes->get('/', function() {
-    return redirect()->to(site_url('admin/login'));
-});
+// Public Marketing Landing Page & Legal Policies (Razorpay / Play Store / App Store Compliance)
+$routes->get('/', 'Home::index');
+$routes->get('privacy-policy', 'Home::policy/privacy');
+$routes->get('terms-and-conditions', 'Home::policy/terms');
+$routes->get('shipping-policy', 'Home::policy/shipping');
+$routes->get('refund-policy', 'Home::policy/refund');
 
 // Interactive Swagger / OpenAPI Documentation
 $routes->get('api/docs', 'Api\DocsController::index');
@@ -23,8 +25,10 @@ $routes->group('admin', static function ($routes) {
     $routes->get('samagri', 'Admin\AdminPanelController::samagri');
     $routes->get('kriya-karma', 'Admin\AdminPanelController::kriyaKarma');
     $routes->get('orders', 'Admin\AdminPanelController::orders');
+    $routes->get('referrals', 'Admin\AdminPanelController::referrals');
     $routes->get('translations', 'Admin\AdminPanelController::translations');
     $routes->get('utilities', 'Admin\AdminPanelController::utilities');
+    $routes->get('pincodes', 'Admin\AdminPanelController::pincodes');
     $routes->get('settings', 'Admin\AdminPanelController::settings');
 });
 
@@ -35,7 +39,7 @@ $routes->group('api/v1', static function ($routes) {
     $routes->get('i18n/namespaces', 'Api\V1\I18nController::getNamespaces');
 
     // Settings & Serviceability
-    $routes->get('settings/public', 'Api\V1\SettingsController::publicSettings');
+    $routes->get('settings/public', 'Api\V1\SettingsController::getPublicSettings');
     $routes->get('pincodes/check/(:segment)', 'Api\V1\SettingsController::checkPincode/$1');
 
     // Puja Kits Catalog
@@ -59,12 +63,27 @@ $routes->group('api/v1', static function ($routes) {
     $routes->get('utilities/horoscope/today', 'Api\V1\UtilityController::todayHoroscope');
     $routes->get('utilities/calendar/(:num)/(:num)', 'Api\V1\UtilityController::monthCalendar/$1/$2');
 
-    // Customer Authentication (Phone + OTP)
+    // Guest-Accessible Custom Dashakarma Enquiries (No Login Required)
+    $routes->post('custom-lists', 'Api\V1\CustomListController::create');
+    $routes->get('custom-lists', 'Api\V1\CustomListController::index');
+    $routes->get('custom-lists/(:num)', 'Api\V1\CustomListController::show/$1');
+    $routes->post('custom-lists/(:num)/approve-quote', 'Api\V1\CustomListController::approveQuote/$1');
+
+    // Guest-Accessible Checkout, Referral/Coupon Validation & Prepaid Orders
+    $routes->post('coupons/validate', 'Api\V1\OrderController::validateCoupon');
+    $routes->post('referral-codes/validate', 'Api\V1\OrderController::validateCoupon');
+    $routes->post('orders/quote-summary', 'Api\V1\OrderController::quoteSummary');
+    $routes->post('orders', 'Api\V1\OrderController::create');
+    $routes->get('orders', 'Api\V1\OrderController::index');
+    $routes->get('orders/(:segment)', 'Api\V1\OrderController::show/$1');
+    $routes->post('orders/(:segment)/cancel', 'Api\V1\OrderController::cancel/$1');
+
+    // Customer Authentication (Optional / Future)
     $routes->post('auth/send-otp', 'Api\V1\AuthController::sendOtp');
     $routes->post('auth/verify-otp', 'Api\V1\AuthController::verifyOtp');
     $routes->post('auth/refresh-token', 'Api\V1\AuthController::refreshToken');
 
-    // Protected Customer Routes (Requires Customer Bearer JWT)
+    // Protected Customer Profile Routes (Optional Bearer JWT)
     $routes->group('', ['filter' => 'customerAuth'], static function ($routes) {
         $routes->get('profile', 'Api\V1\AuthController::profile');
         $routes->put('profile', 'Api\V1\AuthController::updateProfile');
@@ -72,19 +91,6 @@ $routes->group('api/v1', static function ($routes) {
         $routes->post('profile/addresses', 'Api\V1\AuthController::createAddress');
         $routes->put('profile/addresses/(:num)/default', 'Api\V1\AuthController::setDefaultAddress/$1');
         $routes->delete('profile/addresses/(:num)', 'Api\V1\AuthController::deleteAddress/$1');
-
-        // Custom Puja List Upload & Management
-        $routes->post('custom-lists', 'Api\V1\CustomListController::create');
-        $routes->get('custom-lists', 'Api\V1\CustomListController::index');
-        $routes->get('custom-lists/(:num)', 'Api\V1\CustomListController::show/$1');
-        $routes->post('custom-lists/(:num)/approve-quote', 'Api\V1\CustomListController::approveQuote/$1');
-
-        // Coupon & Orders
-        $routes->post('coupons/validate', 'Api\V1\OrderController::validateCoupon');
-        $routes->post('orders', 'Api\V1\OrderController::create');
-        $routes->get('orders', 'Api\V1\OrderController::index');
-        $routes->get('orders/(:segment)', 'Api\V1\OrderController::show/$1');
-        $routes->post('orders/(:segment)/cancel', 'Api\V1\OrderController::cancel/$1');
     });
 
     // Admin REST API Routes
@@ -96,11 +102,18 @@ $routes->group('api/v1', static function ($routes) {
         // Admin Management Endpoints
         $routes->get('dashboard/stats', 'Api\V1\Admin\AdminDashboardController::stats');
 
-        // Custom Lists Studio
+        // Custom Dashakarma Enquiries (Separate from Orders)
         $routes->get('custom-lists', 'Api\V1\Admin\AdminCustomListController::index');
         $routes->get('custom-lists/(:num)', 'Api\V1\Admin\AdminCustomListController::show/$1');
         $routes->post('custom-lists/(:num)/quote', 'Api\V1\Admin\AdminCustomListController::saveQuote/$1');
-        $routes->post('custom-lists/(:num)/convert-to-order', 'Api\V1\Admin\AdminCustomListController::convertToOrder/$1');
+        $routes->put('custom-lists/(:num)/status', 'Api\V1\Admin\AdminCustomListController::updateStatus/$1');
+        $routes->delete('custom-lists/(:num)', 'Api\V1\Admin\AdminCustomListController::delete/$1');
+
+        // Referral & Customer Discount Codes
+        $routes->get('referrals', 'Api\V1\Admin\AdminReferralController::index');
+        $routes->post('referrals', 'Api\V1\Admin\AdminReferralController::create');
+        $routes->put('referrals/(:num)', 'Api\V1\Admin\AdminReferralController::update/$1');
+        $routes->delete('referrals/(:num)', 'Api\V1\Admin\AdminReferralController::delete/$1');
 
         // Order Fulfillment
         $routes->get('orders', 'Api\V1\Admin\AdminOrderController::index');
@@ -144,8 +157,11 @@ $routes->group('api/v1', static function ($routes) {
 
         // Settings & Pincodes
         $routes->post('settings', 'Api\V1\Admin\AdminSettingsController::updateSettings');
+        $routes->get('pincodes', 'Api\V1\Admin\AdminSettingsController::listPincodes');
         $routes->post('pincodes', 'Api\V1\Admin\AdminSettingsController::createPincode');
         $routes->put('pincodes/(:num)', 'Api\V1\Admin\AdminSettingsController::updatePincode/$1');
+        $routes->delete('pincodes/(:num)', 'Api\V1\Admin\AdminSettingsController::deletePincode/$1');
+        $routes->post('pincodes/bulk-delivery', 'Api\V1\Admin\AdminSettingsController::bulkUpdateDelivery');
 
         // Media Uploads
         $routes->post('media/upload', 'Api\V1\Admin\AdminMediaController::upload');

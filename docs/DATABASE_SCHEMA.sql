@@ -343,6 +343,7 @@ CREATE TABLE `custom_lists` (
   `customer_name` VARCHAR(100) NOT NULL,
   `customer_phone` VARCHAR(20) NOT NULL,
   `delivery_pincode` VARCHAR(10) NOT NULL,
+  `purpose` VARCHAR(150) NULL,
   `preferred_delivery_date` DATE NULL,
   `customer_notes` TEXT NULL,
   `status` ENUM('submitted', 'reviewing', 'quoted', 'approved', 'rejected', 'converted_to_order') NOT NULL DEFAULT 'submitted',
@@ -353,6 +354,7 @@ CREATE TABLE `custom_lists` (
   `quote_expires_at` DATETIME(3) NULL,
   `reviewed_by_admin_id` BIGINT UNSIGNED NULL,
   `reviewed_at` DATETIME(3) NULL,
+  `contacted_at` DATETIME(3) NULL,
   `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   `updated_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
   `deleted_at` DATETIME(3) NULL,
@@ -394,6 +396,7 @@ CREATE TABLE `custom_list_quote_items` (
   `quantity` DECIMAL(10,2) NOT NULL DEFAULT 1.00,
   `unit_label_en` VARCHAR(50) NOT NULL DEFAULT 'pack',
   `unit_label_bn` VARCHAR(50) NOT NULL DEFAULT 'প্যাক',
+  `availability_status` ENUM('available', 'out_of_stock', 'substitute') NOT NULL DEFAULT 'available',
   `unit_price` DECIMAL(10,2) NOT NULL,
   `total_price` DECIMAL(10,2) NOT NULL,
   `sort_order` INT NOT NULL DEFAULT 0,
@@ -428,6 +431,33 @@ CREATE TABLE `coupons` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -------------------------------------------------------------
+-- 17B. REFERRAL_CODES (Purohit / Affiliate Codes & Customer Discounts)
+-- -------------------------------------------------------------
+DROP TABLE IF EXISTS `referral_codes`;
+CREATE TABLE `referral_codes` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `code` VARCHAR(20) NOT NULL,
+  `owner_name` VARCHAR(100) NOT NULL,
+  `owner_phone` VARCHAR(20) NULL,
+  `owner_type` ENUM('purohit', 'partner', 'promo') NOT NULL DEFAULT 'purohit',
+  `upi_or_bank` VARCHAR(150) NULL,
+  `discount_type` ENUM('fixed', 'percentage') NOT NULL DEFAULT 'percentage',
+  `discount_value` DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  `min_order_amount` DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  `max_discount_amount` DECIMAL(10,2) NULL,
+  `commission_percent` DECIMAL(5,2) NOT NULL DEFAULT 0.00,
+  `used_count` INT UNSIGNED NOT NULL DEFAULT 0,
+  `total_sales_generated` DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+  `total_commission_earned` DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+  `is_active` TINYINT(1) NOT NULL DEFAULT 1,
+  `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  `updated_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_referral_codes_code` (`code`),
+  KEY `idx_referral_codes_active` (`is_active`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- -------------------------------------------------------------
 -- 18. ORDERS (Master Customer Orders)
 -- -------------------------------------------------------------
 DROP TABLE IF EXISTS `order_status_history`;
@@ -450,7 +480,9 @@ CREATE TABLE `orders` (
   `grand_total` DECIMAL(10,2) NOT NULL,
   `coupon_id` BIGINT UNSIGNED NULL,
   `referral_code` VARCHAR(50) NULL,
-  `payment_method` ENUM('cod', 'razorpay', 'phonepe') NOT NULL DEFAULT 'cod',
+  `referral_code_id` BIGINT UNSIGNED NULL,
+  `referral_commission_amount` DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  `payment_method` ENUM('razorpay', 'phonepe', 'upi_qr', 'cod') NOT NULL DEFAULT 'razorpay',
   `payment_status` ENUM('pending', 'authorized', 'paid', 'failed', 'refunded') NOT NULL DEFAULT 'pending',
   `gateway_order_id` VARCHAR(100) NULL,
   `gateway_payment_id` VARCHAR(100) NULL,

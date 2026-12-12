@@ -2,19 +2,32 @@
 
 <?= $this->section('content') ?>
 
-<div class="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
   <div>
-    <h2 class="text-xl font-bold text-gray-900">Order Fulfillment Center</h2>
-    <p class="text-xs text-gray-500 mt-0.5">Track live customer orders, update packaging and dispatch status, and print thermal packing slips.</p>
+    <h2 class="text-xl font-bold text-gray-900">Prepaid Order Fulfillment Center</h2>
+    <p class="text-xs text-gray-500 mt-0.5">Manage prepaid app orders (Puja Kits, Kriya Karma &amp; Samagri), filter by pincode for dispatch, and print packing slips.</p>
   </div>
-  <!-- Status Filters -->
-  <div class="flex items-center gap-1.5 bg-white p-1 rounded-lg border border-karma-border text-xs font-medium overflow-x-auto">
-    <a href="<?= site_url('admin/orders') ?>" class="px-3 py-1.5 rounded-md transition <?= empty($currentStatus) ? 'bg-karma-crimson text-white shadow-xs' : 'text-gray-600 hover:bg-gray-100' ?>">All</a>
-    <a href="<?= site_url('admin/orders?status=confirmed') ?>" class="px-3 py-1.5 rounded-md transition <?= $currentStatus === 'confirmed' ? 'bg-karma-crimson text-white shadow-xs' : 'text-gray-600 hover:bg-gray-100' ?>">Confirmed</a>
-    <a href="<?= site_url('admin/orders?status=packing_samagri') ?>" class="px-3 py-1.5 rounded-md transition <?= $currentStatus === 'packing_samagri' ? 'bg-karma-crimson text-white shadow-xs' : 'text-gray-600 hover:bg-gray-100' ?>">Packing Samagri</a>
-    <a href="<?= site_url('admin/orders?status=out_for_delivery') ?>" class="px-3 py-1.5 rounded-md transition <?= $currentStatus === 'out_for_delivery' ? 'bg-karma-crimson text-white shadow-xs' : 'text-gray-600 hover:bg-gray-100' ?>">Out for Delivery</a>
-    <a href="<?= site_url('admin/orders?status=delivered') ?>" class="px-3 py-1.5 rounded-md transition <?= $currentStatus === 'delivered' ? 'bg-karma-crimson text-white shadow-xs' : 'text-gray-600 hover:bg-gray-100' ?>">Delivered</a>
-    <a href="<?= site_url('admin/orders?status=cancelled') ?>" class="px-3 py-1.5 rounded-md transition <?= $currentStatus === 'cancelled' ? 'bg-karma-crimson text-white shadow-xs' : 'text-gray-600 hover:bg-gray-100' ?>">Cancelled</a>
+
+  <div class="flex flex-wrap items-center gap-2">
+    <!-- Pincode Filter -->
+    <select onchange="filterByPincode(this.value)" class="px-3 py-1.5 bg-white border border-karma-border rounded-lg text-xs font-medium text-gray-700 focus:outline-hidden focus:border-karma-crimson">
+      <option value="">All Pincodes</option>
+      <?php foreach ($orderPincodes as $pin): ?>
+        <option value="<?= esc($pin) ?>" <?= ($currentPincode ?? '') === $pin ? 'selected' : '' ?>>Pincode: <?= esc($pin) ?></option>
+      <?php endforeach; ?>
+    </select>
+
+    <!-- Status Filters -->
+    <div class="flex items-center gap-1.5 bg-white p-1 rounded-lg border border-karma-border text-xs font-medium overflow-x-auto">
+      <?php $pinQuery = !empty($currentPincode) ? '&pincode=' . urlencode($currentPincode) : ''; ?>
+      <a href="<?= site_url('admin/orders') . (!empty($currentPincode) ? '?pincode=' . urlencode($currentPincode) : '') ?>" class="px-3 py-1.5 rounded-md transition <?= empty($currentStatus) ? 'bg-karma-crimson text-white shadow-xs' : 'text-gray-600 hover:bg-gray-100' ?>">All</a>
+      <a href="<?= site_url('admin/orders?status=pending' . $pinQuery) ?>" class="px-3 py-1.5 rounded-md transition <?= $currentStatus === 'pending' ? 'bg-karma-crimson text-white shadow-xs' : 'text-gray-600 hover:bg-gray-100' ?>">Pending Pay</a>
+      <a href="<?= site_url('admin/orders?status=confirmed' . $pinQuery) ?>" class="px-3 py-1.5 rounded-md transition <?= $currentStatus === 'confirmed' ? 'bg-karma-crimson text-white shadow-xs' : 'text-gray-600 hover:bg-gray-100' ?>">Confirmed</a>
+      <a href="<?= site_url('admin/orders?status=packing_samagri' . $pinQuery) ?>" class="px-3 py-1.5 rounded-md transition <?= $currentStatus === 'packing_samagri' ? 'bg-karma-crimson text-white shadow-xs' : 'text-gray-600 hover:bg-gray-100' ?>">Packing</a>
+      <a href="<?= site_url('admin/orders?status=out_for_delivery' . $pinQuery) ?>" class="px-3 py-1.5 rounded-md transition <?= $currentStatus === 'out_for_delivery' ? 'bg-karma-crimson text-white shadow-xs' : 'text-gray-600 hover:bg-gray-100' ?>">Out for Delivery</a>
+      <a href="<?= site_url('admin/orders?status=delivered' . $pinQuery) ?>" class="px-3 py-1.5 rounded-md transition <?= $currentStatus === 'delivered' ? 'bg-karma-crimson text-white shadow-xs' : 'text-gray-600 hover:bg-gray-100' ?>">Delivered</a>
+      <a href="<?= site_url('admin/orders?status=cancelled' . $pinQuery) ?>" class="px-3 py-1.5 rounded-md transition <?= $currentStatus === 'cancelled' ? 'bg-karma-crimson text-white shadow-xs' : 'text-gray-600 hover:bg-gray-100' ?>">Cancelled</a>
+    </div>
   </div>
 </div>
 
@@ -23,22 +36,29 @@
     <div class="w-16 h-16 rounded-full bg-gray-50 text-gray-400 flex items-center justify-center mx-auto mb-3">
       <i data-lucide="shopping-bag" class="w-8 h-8"></i>
     </div>
-    <div class="text-sm font-semibold text-gray-700">No Orders in this Status</div>
-    <div class="text-xs text-gray-400 mt-1">Orders placed via the mobile app or converted from custom lists will appear here.</div>
+    <div class="text-sm font-semibold text-gray-700">No Prepaid Orders Found</div>
+    <div class="text-xs text-gray-400 mt-1">Direct online orders placed from the Karma mobile app will appear here. Handwritten photo enquiries appear in Custom Enquiries.</div>
   </div>
 <?php else: ?>
   <div class="space-y-4">
     <?php foreach ($orders as $order): ?>
       <div class="bg-white rounded-xl border border-karma-border shadow-xs overflow-hidden">
-        
+
         <!-- Header Strip -->
         <div class="p-4 bg-gray-50/70 border-b border-gray-100 flex flex-wrap items-center justify-between gap-3 text-xs">
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <span class="font-mono font-bold text-gray-900 text-sm"><?= esc($order['order_number']) ?></span>
             <span class="text-gray-400">|</span>
             <span class="text-gray-500"><?= date('d M Y, h:i A', strtotime($order['created_at'])) ?></span>
             <span class="text-gray-400">|</span>
-            <span class="text-gray-600">Payment: <strong class="uppercase"><?= esc($order['payment_method']) ?></strong> (<?= esc($order['payment_status']) ?>)</span>
+            <span class="px-2 py-0.5 rounded font-semibold text-[11px] <?= $order['payment_status'] === 'paid' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800' ?>">
+              Prepaid (<?= strtoupper(esc($order['payment_method'])) ?> • <?= ucfirst(esc($order['payment_status'])) ?>)
+            </span>
+            <?php if (!empty($order['referral_code'])): ?>
+              <span class="px-2 py-0.5 rounded bg-rose-50 border border-karma-roseBorder text-karma-crimson font-mono font-bold text-[11px]">
+                Ref: <?= esc($order['referral_code']) ?>
+              </span>
+            <?php endif; ?>
           </div>
 
           <div class="flex items-center gap-3">
@@ -65,7 +85,7 @@
 
         <!-- Body: Delivery & Items Details -->
         <div class="p-5 grid grid-cols-1 lg:grid-cols-12 gap-6">
-          
+
           <!-- Delivery Info (4 cols) -->
           <div class="lg:col-span-4 space-y-2 text-xs">
             <div class="font-bold text-gray-900 text-sm flex items-center gap-1.5">
@@ -116,13 +136,19 @@
                 <span>₹<?= number_format($order['subtotal'], 2) ?></span>
               </div>
               <div class="flex justify-between text-gray-500">
-                <span>Delivery Fee</span>
+                <span>Delivery Fee (Pincode <?= esc($order['delivery_pincode']) ?>)</span>
                 <span><?= $order['delivery_fee'] > 0 ? '₹' . number_format($order['delivery_fee'], 2) : '<span class="text-emerald-600 font-semibold">FREE</span>' ?></span>
               </div>
               <?php if ($order['discount_amount'] > 0): ?>
                 <div class="flex justify-between text-emerald-600 font-medium">
-                  <span>Discount</span>
+                  <span>Discount <?= !empty($order['referral_code']) ? '(' . esc($order['referral_code']) . ')' : '' ?></span>
                   <span>-₹<?= number_format($order['discount_amount'], 2) ?></span>
+                </div>
+              <?php endif; ?>
+              <?php if (!empty($order['referral_commission_amount']) && (float)$order['referral_commission_amount'] > 0): ?>
+                <div class="flex justify-between text-indigo-600 font-medium text-[11px]">
+                  <span>Purohit Commission Accrued</span>
+                  <span>₹<?= number_format((float)$order['referral_commission_amount'], 2) ?></span>
                 </div>
               <?php endif; ?>
               <div class="flex justify-between text-sm font-bold text-gray-900 pt-1 border-t border-gray-100">
@@ -142,7 +168,7 @@
             <div class="space-y-2">
               <?php if ($order['order_status'] === 'pending'): ?>
                 <button onclick="updateOrderStatus(<?= $order['id'] ?>, 'confirmed')" class="w-full py-2 bg-blue-600 hover:bg-blue-700 text-white rounded text-xs font-semibold shadow-xs transition">
-                  Confirm Order
+                  Mark Paid &amp; Confirm
                 </button>
               <?php elseif ($order['order_status'] === 'confirmed'): ?>
                 <button onclick="updateOrderStatus(<?= $order['id'] ?>, 'packing_samagri')" class="w-full py-2 bg-purple-600 hover:bg-purple-700 text-white rounded text-xs font-semibold shadow-xs transition">
@@ -158,7 +184,7 @@
                 </button>
               <?php elseif ($order['order_status'] === 'delivered'): ?>
                 <div class="p-2 bg-emerald-50 text-emerald-800 rounded text-center text-xs font-bold">
-                  Order Completed & Delivered
+                  Order Completed &amp; Delivered
                 </div>
               <?php elseif ($order['order_status'] === 'cancelled'): ?>
                 <div class="p-2 bg-red-50 text-red-800 rounded text-center text-xs font-bold">
@@ -182,6 +208,15 @@
 <?php endif; ?>
 
 <script>
+  function filterByPincode(pincode) {
+    const status = '<?= esc($currentStatus ?? '') ?>';
+    const params = new URLSearchParams();
+    if (status) params.set('status', status);
+    if (pincode) params.set('pincode', pincode);
+    const qs = params.toString();
+    window.location.href = '<?= site_url('admin/orders') ?>' + (qs ? '?' + qs : '');
+  }
+
   async function updateOrderStatus(orderId, status) {
     if (!confirm('Update order status to: ' + status + '?')) return;
     try {
