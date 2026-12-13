@@ -80,14 +80,27 @@ class Home extends BaseController
         $lang = $this->request->getGet('lang') === 'bn' ? 'bn' : 'en';
         $settings = $this->loadPublicSettings();
 
-        $validSlugs = ['privacy', 'terms', 'shipping', 'refund'];
-        if (!in_array($slug, $validSlugs, true)) {
-            $slug = 'privacy';
-        }
+        $slugMap = [
+            'about'    => 'about-us',
+            'about-us' => 'about-us',
+            'privacy'  => 'privacy-policy',
+            'terms'    => 'terms-and-conditions',
+            'shipping' => 'shipping-policy',
+            'refund'   => 'refund-policy',
+        ];
+        $dbSlug = $slugMap[$slug] ?? $slug;
+
+        $db = \Config\Database::connect();
+        $page = $db->table('app_pages')
+            ->where('slug', $dbSlug)
+            ->where('is_active', 1)
+            ->get()
+            ->getRowArray();
 
         return view('frontend/policy', [
             'slug'     => $slug,
             'lang'     => $lang,
+            'page'     => $page,
             'settings' => $settings,
         ]);
     }

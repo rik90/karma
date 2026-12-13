@@ -6,6 +6,7 @@ use CodeIgniter\Router\RouteCollection;
 
 // Public Marketing Landing Page & Legal Policies (Razorpay / Play Store / App Store Compliance)
 $routes->get('/', 'Home::index');
+$routes->get('about-us', 'Home::policy/about');
 $routes->get('privacy-policy', 'Home::policy/privacy');
 $routes->get('terms-and-conditions', 'Home::policy/terms');
 $routes->get('shipping-policy', 'Home::policy/shipping');
@@ -27,6 +28,8 @@ $routes->group('admin', static function ($routes) {
     $routes->get('orders', 'Admin\AdminPanelController::orders');
     $routes->get('referrals', 'Admin\AdminPanelController::referrals');
     $routes->get('translations', 'Admin\AdminPanelController::translations');
+    $routes->get('pages', 'Admin\AdminPanelController::pages');
+    $routes->get('notifications', 'Admin\AdminPanelController::notifications');
     $routes->get('utilities', 'Admin\AdminPanelController::utilities');
     $routes->get('pincodes', 'Admin\AdminPanelController::pincodes');
     $routes->get('settings', 'Admin\AdminPanelController::settings');
@@ -35,16 +38,20 @@ $routes->group('admin', static function ($routes) {
 // Public / Mobile REST API v1 Routes
 $routes->group('api/v1', static function ($routes) {
     // Localization
-    $routes->get('i18n/(:segment)', 'Api\V1\I18nController::getTranslations/$1');
     $routes->get('i18n/namespaces', 'Api\V1\I18nController::getNamespaces');
+    $routes->get('i18n/(:segment)', 'Api\V1\I18nController::getStrings/$1');
 
-    // Settings & Serviceability
+    // Settings, Pages, Notifications & Serviceability
     $routes->get('settings/public', 'Api\V1\SettingsController::getPublicSettings');
     $routes->get('pincodes/check/(:segment)', 'Api\V1\SettingsController::checkPincode/$1');
+    $routes->get('pages', 'Api\V1\PageController::index');
+    $routes->get('pages/(:segment)', 'Api\V1\PageController::show/$1');
+    $routes->get('notifications', 'Api\V1\NotificationController::index');
 
     // Puja Kits Catalog
     $routes->get('puja-kits', 'Api\V1\PujaKitController::index');
     $routes->get('puja-kits/nav-menu', 'Api\V1\PujaKitController::navMenu');
+    $routes->get('puja-kits/(:segment)/checklist', 'Api\V1\PujaKitController::checklist/$1');
     $routes->get('puja-kits/(:segment)/download-list', 'Api\V1\PujaKitController::downloadList/$1');
     $routes->get('puja-kits/(:segment)/variants/(:num)/inside-kit', 'Api\V1\PujaKitController::insideKit/$1/$2');
     $routes->get('puja-kits/(:segment)', 'Api\V1\PujaKitController::show/$1');
@@ -59,11 +66,14 @@ $routes->group('api/v1', static function ($routes) {
     $routes->get('kriya-karma/(:segment)', 'Api\V1\KriyaKarmaController::show/$1');
 
     // Cultural Utilities (Panjika, Horoscope, Calendar)
-    $routes->get('utilities/panjika/today', 'Api\V1\UtilityController::todayPanjika');
-    $routes->get('utilities/horoscope/today', 'Api\V1\UtilityController::todayHoroscope');
-    $routes->get('utilities/calendar/(:num)/(:num)', 'Api\V1\UtilityController::monthCalendar/$1/$2');
+    $routes->get('utilities/panjika', 'Api\V1\UtilityController::panjika');
+    $routes->get('utilities/panjika/today', 'Api\V1\UtilityController::panjika');
+    $routes->get('utilities/horoscope', 'Api\V1\UtilityController::horoscope');
+    $routes->get('utilities/horoscope/today', 'Api\V1\UtilityController::horoscope');
+    $routes->get('utilities/calendar/(:num)/(:num)', 'Api\V1\UtilityController::calendar/$1/$2');
 
     // Guest-Accessible Custom Dashakarma Enquiries (No Login Required)
+    $routes->get('custom-lists/occasions', 'Api\V1\CustomListController::occasions');
     $routes->post('custom-lists', 'Api\V1\CustomListController::create');
     $routes->get('custom-lists', 'Api\V1\CustomListController::index');
     $routes->get('custom-lists/(:num)', 'Api\V1\CustomListController::show/$1');
@@ -151,9 +161,16 @@ $routes->group('api/v1', static function ($routes) {
         $routes->put('kriya-karma/(:num)', 'Api\V1\Admin\AdminKriyaKarmaController::update/$1');
         $routes->post('kriya-karma/(:num)/items', 'Api\V1\Admin\AdminKriyaKarmaController::addItem/$1');
 
-        // Localization CMS
+        // Localization CMS & Static Pages & Notifications
         $routes->get('translations', 'Api\V1\Admin\AdminTranslationController::index');
         $routes->post('translations', 'Api\V1\Admin\AdminTranslationController::save');
+        $routes->get('pages', 'Api\V1\Admin\AdminPageController::index');
+        $routes->post('pages', 'Api\V1\Admin\AdminPageController::create');
+        $routes->put('pages/(:num)', 'Api\V1\Admin\AdminPageController::update/$1');
+        $routes->delete('pages/(:num)', 'Api\V1\Admin\AdminPageController::delete/$1');
+        $routes->get('notifications', 'Api\V1\Admin\AdminNotificationController::index');
+        $routes->post('notifications', 'Api\V1\Admin\AdminNotificationController::create');
+        $routes->delete('notifications/(:num)', 'Api\V1\Admin\AdminNotificationController::delete/$1');
 
         // Settings & Pincodes
         $routes->post('settings', 'Api\V1\Admin\AdminSettingsController::updateSettings');

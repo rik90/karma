@@ -6,6 +6,31 @@ use App\Controllers\Api\BaseApiController;
 
 class PujaKitController extends BaseApiController
 {
+    private function attachGalleryImages(array $variants): array
+    {
+        foreach ($variants as &$variant) {
+            $images = [];
+            if (!empty($variant['box_image_url'])) {
+                $images[] = $variant['box_image_url'];
+            }
+            if (!empty($variant['gallery_urls'])) {
+                $decoded = is_array($variant['gallery_urls'])
+                    ? $variant['gallery_urls']
+                    : json_decode((string)$variant['gallery_urls'], true);
+                if (is_array($decoded)) {
+                    foreach ($decoded as $url) {
+                        $url = trim((string)$url);
+                        if ($url !== '' && !in_array($url, $images, true)) {
+                            $images[] = $url;
+                        }
+                    }
+                }
+            }
+            $variant['gallery_images'] = $images;
+        }
+        return $variants;
+    }
+
     /**
      * GET /api/v1/puja-kits
      * Returns grid catalog of all Puja Kits
@@ -38,6 +63,7 @@ class PujaKitController extends BaseApiController
                 ->get()
                 ->getResultArray();
 
+            $variants = $this->attachGalleryImages($variants);
             $variants = $this->formatBilingualRows($variants, ['tier_name', 'subtitle'], $lang);
 
             $startingPrice = 0.00;
@@ -115,6 +141,7 @@ class PujaKitController extends BaseApiController
             ->get()
             ->getResultArray();
 
+        $variants = $this->attachGalleryImages($variants);
         $puja['variants'] = $this->formatBilingualRows($variants, ['tier_name', 'subtitle'], $lang);
 
         // Fetch suggested / add-on items specific to this particular Puja Kit ("Do you need anything?")
@@ -182,6 +209,7 @@ class PujaKitController extends BaseApiController
             return $this->respondError('Kit variant not found', 404);
         }
 
+        $variant = $this->attachGalleryImages([$variant])[0];
         $variant = $this->formatBilingualRow($variant, ['tier_name', 'subtitle'], $lang);
 
         $items = $db->table('puja_variant_items as pvi')
@@ -207,19 +235,80 @@ class PujaKitController extends BaseApiController
     public function downloadList($id = null)
     {
         $db = \Config\Database::connect();
-        $puja = $db->table('pujas')->where('id', (int)$id)->get()->getRowArray();
+        $builder = $db->table('pujas')->where('deleted_at', null);
+        if (is_numeric($id)) {
+            $builder->where('id', (int)$id);
+        } else {
+            $builder->where('slug', trim((string)$id));
+        }
+        $puja = $builder->get()->getRowArray();
 
         if (!$puja) {
             return $this->respondError('Puja not found', 404);
         }
 
-        $downloadUrl = $puja['pdf_list_url'] ?? site_url("downloads/puja_{$puja['slug']}.pdf");
+        $checklistUrl = site_url("api/v1/puja-kits/{$puja['slug']}/checklist");
+        $variants = $db->table('puja_variants')
+            ->where('puja_id', $puja['id'])
+            ->where('is_active', 1)
+            ->where('deleted_at', null)
+            ->orderBy('sort_order', 'ASC')
+            ->get()
+            ->getResultArray();
+
+        foreach ($variants as &$v) {
+            $v['items'] = $db->table('puja_variant_items')
+                ->where('variant_id', $v['id'])
+                ->orderBy('sort_order', 'ASC')
+                ->get()
+                ->getResultArray();
+        }
 
         return $this->respondSuccess([
             'puja_id'      => $puja['id'],
             'puja_slug'    => $puja['slug'],
-            'download_url' => $downloadUrl,
-            'filename'     => "Karma_{$puja['slug']}_samagri_list.pdf"
-        ], 'Download link generated');
+            'puja_name_en' => $puja['name_en'],
+            'puja_name_bn' => $puja['name_bn'],
+            'download_url' => $checklistUrl,
+            'filename'     => "Karma_{$puja['slug']}_samagri_list.pdf",
+            'variants'     => $variants,
+        ], 'Downloadable checklist data generated');
+    }
+
+    /**
+     * GET /api/v1/puja-kits/:slugOrId/checklist
+     * Printable bilingual Puja Samagri Checklist HTML page (Save as PDF / Print)
+     */
+    public function checklist($slugOrId = null)
+    {
+        $db = \Config\Database::connect();
+        $builder = $db->table('pujas')->where('deleted_at', null);
+        if (is_numeric($slugOrId)) {
+            $builder->where('id', (int)$slugOrId);
+        } else {
+            $builder->where('slug', trim((string)$slugOrId));
+        }
+        $puja = $builder->get()->getRowArray();
+        if (!$puja) {
+            return $this->response->setStatusCode(404)->setBody('Puja list not found');
+        }
+
+        $variants = $db->table('puja_variants')
+            ->where('puja_id', $puja['id'])
+            ->where('is_active', 1)
+            ->where('deleted_at', null)
+            ->orderBy('sort_order', 'ASC')
+            ->get()
+            ->getResultArray();
+
+        foreach ($variants as &$v) {
+            $v['items'] = $db->table('puja_variant_items')
+                ->where('variant_id', $v['id'])
+                ->orderBy('sort_order', 'ASC')
+                ->get()
+                ->getResultArray();
+        }
+
+        return view('frontend/puja_checklist', ['puja' => $puja, 'variants' => $variants]);
     }
 }

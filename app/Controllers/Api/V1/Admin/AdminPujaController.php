@@ -148,6 +148,15 @@ class AdminPujaController extends BaseApiController
 
         $db = \Config\Database::connect();
 
+        $galleryUrls = null;
+        if (isset($input['gallery_urls'])) {
+            $arr = is_array($input['gallery_urls'])
+                ? $input['gallery_urls']
+                : preg_split('/[\r\n,]+/', (string)$input['gallery_urls']);
+            $clean = array_values(array_filter(array_map('trim', $arr)));
+            $galleryUrls = !empty($clean) ? json_encode($clean) : null;
+        }
+
         $variantData = [
             'puja_id'       => (int)$pujaId,
             'slug'          => trim($input['slug'] ?? url_title($nameEn, '-', true) . '-' . mt_rand(100, 999)),
@@ -161,6 +170,7 @@ class AdminPujaController extends BaseApiController
             'stock_qty'     => (int)($input['stock_qty'] ?? 100),
             'item_count'    => (int)($input['item_count'] ?? 25),
             'box_image_url' => trim($input['box_image_url'] ?? 'https://karma.local/images/box-mockup.png'),
+            'gallery_urls'  => $galleryUrls,
             'sort_order'    => (int)($input['sort_order'] ?? 0),
             'is_active'     => !empty($input['is_active']) ? 1 : 1,
             'created_at'    => date('Y-m-d H:i:s'),
@@ -336,6 +346,13 @@ class AdminPujaController extends BaseApiController
         $fields = ['tier_name_en', 'tier_name_bn', 'subtitle_en', 'subtitle_bn', 'price', 'mrp', 'stock_qty', 'box_image_url', 'sort_order', 'is_active'];
         foreach ($fields as $f) {
             if (isset($input[$f])) $update[$f] = $input[$f];
+        }
+        if (array_key_exists('gallery_urls', $input)) {
+            $arr = is_array($input['gallery_urls'])
+                ? $input['gallery_urls']
+                : preg_split('/[\r\n,]+/', (string)$input['gallery_urls']);
+            $clean = array_values(array_filter(array_map('trim', $arr)));
+            $update['gallery_urls'] = !empty($clean) ? json_encode($clean) : null;
         }
 
         if (!empty($update)) {

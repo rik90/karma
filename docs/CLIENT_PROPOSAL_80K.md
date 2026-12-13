@@ -1,130 +1,100 @@
-# Karma (কর্ম) — Complete Feature List & Project Cost Estimation (₹80,000)
+# Karma (কর্ম) — Project Scope, Feature List & Cost Summary
 
-**Prepared For:** Karma (কর্ম) Client / Management  
-**Platform Scope:** Unified Mobile App (Flutter — Android & iOS) + Backend REST API + Web Admin Panel + Bilingual Marketing & Policy Website  
-**Total Estimated Investment:** **₹80,000** *(INR Eighty Thousand Only)*  
-
----
-
-## 1. Executive Summary
-
-**Karma (কর্ম)** is a complete bilingual (**English & Bengali / বাংলা**) Dashakarma Puja Kit & Vedic Samagri e-commerce ecosystem built around a frictionless **Zero-Login Guest Checkout**, **100% Prepaid Online UPI/QR Payments**, **Admin-Managed Pincode Delivery Pricing**, **Purohit Referral Discount & Commission Codes**, and a dedicated **Custom Dashakarma Enquiry Desk** separated from standard orders.
+**Project Name:** Karma (কর্ম) — Dashakarma Puja Kit & Samagri Platform  
+**Deliverables:** Mobile Application (Flutter — Android & iOS) + Backend REST API & MySQL Database + Web Admin Panel + Bilingual Frontend Website & Store Policies  
 
 ---
 
-## 2. Complete Feature List
+## 1. Complete Feature List
 
-### A. Customer Mobile Application (Flutter — Android & iOS)
+### A. Mobile Application (Flutter — Android & iOS)
 
-1. **Dynamic Bilingual Engine (English & বাংলা Only)**
-   - Live language switcher (`বাংলা` / `English`) loading all UI labels and catalog content dynamically from the backend CMS without requiring app updates.
+1. **Dynamic Bilingual Experience (English & বাংলা Only)**
+   - Live language selector (`বাংলা` / `English`) loading UI strings and catalog data dynamically from the backend CMS.
 2. **Welcome Screen & Cultural Utilities**
    - **Bengali Panjika (বাংলা পঞ্জিকা):** Daily Bengali date, Tithi, Nakshatra, Sunrise/Sunset, Rahu Kalam & Puja Muhurat.
-   - **Daily Horoscope (আজকের রাশিফল):** Predictions across all 12 Rashis in English & Bengali.
-   - **Bengali Calendar (বাংলা ক্যালেন্ডার):** Major festival dates and tithi reminders.
-3. **Navigation Drawer & Search**
-   - Slide-out brand menu with live catalog search, direct category shortcuts, **Other Kriya Karma**, **Shop All**, and **Help & Support (WhatsApp)**.
-   - Persistent 4-tab bottom navigation (`Home`, `Shop All`, `My Cart`, `Notification`) with centered floating **WhatsApp Quick Support FAB**.
+   - **Daily Horoscope (আজকের রাশিফল):** Daily predictions for all 12 Rashis in English & Bengali.
+   - **Bengali Calendar (বাংলা ক্যালেন্ডার):** Major festival dates and tithi highlights.
+3. **Dynamic & Static Navigation Menu + Quick Support**
+   - Slide-out drawer featuring **dynamic Puja lists loaded directly from the Admin CMS** alongside **static informational menus** (such as **About Us**, **Help & Support**, and **Store Policies**), plus catalog search.
+   - Persistent bottom navigation bar (`Home`, `Shop All`, `My Cart`, `Notification`) with centered floating **WhatsApp Quick Support FAB**.
 4. **Puja Kits Catalog & Rich Kit Detail Screen**
-   - Master categories (`Ganesh`, `Laxmi`, `Durga`, `Kali`, `Satya Narayan`, `Kartik`, plus admin-managed additions).
-   - Kit Tiers per Puja (**Homely Puja / ঘরোয়া পূজা** & **Idol Puja / প্রতিমা পূজা**) with ratings, box gallery carousel, **"Inside the Kit / What Inside"** itemized Dashakarma checklist, and Puja List PDF download.
+   - Master Puja categories (`Ganesh`, `Laxmi`, `Durga`, `Kali`, `Satya Narayan`, `Kartik`, plus admin-managed additions).
+   - Kit Tiers per Puja (**Homely Puja / ঘরোয়া পূজা** & **Idol Puja / প্রতিমা পূজা**) with box image gallery carousel, **"Inside the Kit / What Inside"** itemized Dashakarma checklist, and Puja List PDF download.
    - Cross-sell modules: **"Check More Options"**, **"All Puja Kit"** carousel, and **"Do you need anything?"** add-on essentials.
-5. **Other Kriya Karma & Individual Samagri Store (`Shop All`)**
-   - Complete Vedic life ceremony packages (`Annaprason`, `Bibaha`, `Shradhyanusthan`, `Poita`).
-   - Individual samagri items with unit pricing (`kg`, `pack`, `piece`) and min/max/step quantity controls.
+5. **Other Kriya Karma & Individual Samagri (`Shop All`)**
+   - Complete Vedic ceremony packages (`Annaprason`, `Bibaha`, `Shradhyanusthan`, `Poita`).
+   - Standalone samagri items with unit pricing (`kg`, `pack`, `piece`) and min/max/step quantity controls.
 6. **Custom Dashakarma List Enquiry Upload (Separate from Orders)**
    - Purpose entry (`Type Purpose`, e.g., *Annaprason*) and multi-file upload from **Device Gallery/PDF** or **Camera Capture** (`View`, `Delete`, `Add More`).
-   - Submitted directly to the Admin Executive Callback Desk (separate from catalog orders) for stock & price verification call.
-7. **Frictionless Zero-Login Guest Checkout & Live Pincode Pricing**
-   - No OTP or mandatory account login required.
-   - Multi-step checkout: **My Bag** &rarr; **Customer Name & Phone** &rarr; **Shipping Address & 6-Digit PIN Code** &rarr; **6-Character Referral / Discount Code (`UST001`)**.
-   - Real-time Pincode check validates serviceability, displays area/ETA, fetches exact pincode delivery fee (or free-delivery threshold), and calculates Grand Total live with subtotal.
+   - Sent straight to the separate Custom Enquiries desk in Admin so an executive can review the uploaded list and contact the customer with availability and pricing.
+7. **Zero-Login Guest Checkout with Address/Pincode First & Live Delivery Fee**
+   - **No login or OTP required.**
+   - Checkout Step Flow:
+     - **Step 1 — My Bag (`Cart`):** Review selected Puja Kits, Kriya Karma, and Samagri items.
+     - **Step 2 — Shipping Address & 6-Digit PIN Code:** Customer enters Delivery Address & Pincode first. On transitioning to the next step, the app validates pincode serviceability, fetches the pincode-specific delivery charge, and **automatically calculates and displays the updated total with delivery fee**.
+     - **Step 3 — Customer Contact Details:** Enter Customer Name & Mobile Number.
+     - **Step 4 — Referral / Discount Code & Prepaid Payment:** Optional 6-character referral code (`UST001`) applies fixed/percentage discount before payment.
 8. **100% Prepaid Payment & Guest Order Tracking**
-   - Razorpay integration with One-Tap UPI Intent (Google Pay, PhonePe, Paytm, BHIM) & Dynamic QR Code (no COD).
-   - Notification feed and live Order Status Timeline (`Payment Pending` &rarr; `Confirmed` &rarr; `Packing Samagri` &rarr; `Out for Delivery` &rarr; `Delivered`) via Order ID / Phone.
+   - Razorpay payment gateway supporting One-Tap UPI (Google Pay, PhonePe, Paytm, BHIM) & Dynamic QR Code (no COD).
+   - Notification feed and live Order Tracking timeline (`Payment Pending` &rarr; `Confirmed` &rarr; `Packing Samagri` &rarr; `Out for Delivery` &rarr; `Delivered`) via Order ID / Phone.
 
 ---
 
 ### B. Backend REST API & MySQL 8.0 Database
 
-1. **Database Architecture (MySQL 8 `utf8mb4`)**
-   - 28 normalized relational tables covering bilingual catalog, Bill-of-Materials (`samagri_items` &rarr; `puja_variant_items` + `puja_addon_items`), pincodes, referral codes, custom enquiries, prepaid orders, Panjika/Horoscope/Calendar, and CMS translations.
-2. **REST API (`/api/v1/...`) & Swagger/OpenAPI Documentation**
-   - Guest-accessible public catalog, live pincode serviceability & fee calculation (`GET /pincodes/check/:pincode`, `POST /orders/quote-summary`), referral/coupon discount validation (`POST /referral-codes/validate`), guest custom enquiry upload (`POST /custom-lists`), prepaid order checkout & webhook verification, and guest order tracking.
-3. **Security & Performance**
-   - Input validation, SQL query builder protection, CSRF & session security for Admin Panel, CORS headers, and structured JSON API envelopes.
+1. **MySQL 8 (`utf8mb4`) Database & CodeIgniter 4 REST API (`/api/v1/...`)**
+   - Normalized bilingual schema supporting dynamic Puja navigation, BOM kit composition, pincode-based delivery rules, referral codes + Purohit bank details, separate custom enquiries, prepaid orders, and Swagger/OpenAPI documentation.
+2. **Pricing, Pincode & Payment Engines**
+   - Real-time pincode serviceability & delivery charge calculation (`GET /pincodes/check/:pincode`, `POST /orders/quote-summary`).
+   - Unified Referral/Coupon discount calculation & Purohit commission tracking.
+   - Razorpay prepaid order creation, signature verification, and automated webhook updates.
 
 ---
 
 ### C. Web Admin Panel (Operations & Management Portal)
 
-1. **Role-Based Access Control (RBAC) & KPI Dashboard**
-   - Separate logins for Super Admin, Catalog Manager, Order Operator, and Purohit Advisor.
-   - Real-time sales totals, order counts, pending custom enquiries backlog, and quick actions.
-2. **Custom Dashakarma Enquiries Studio (Strictly Separated from Orders)**
-   - Dedicated executive callback screen showing uploaded handwritten photos/PDFs in full resolution, customer purpose, and automatic pincode delivery fee lookup.
-   - 1-click **Call Customer (`tel:`)** & **WhatsApp** action buttons.
-   - Itemized **Availability (`Available` / `Substitute` / `Out of Stock`) & Price Worksheet**, executive call notes, and enquiry statuses (`New Enquiry`, `In Review`, `Contacted & Quoted`, `Confirmed`, `Closed`).
+1. **Role-Based Access Control (RBAC) & Live Dashboard**
+   - Logins for Super Admin, Catalog Manager, Order Operator, and Purohit Advisor with live sales & pipeline stats.
+2. **Custom Dashakarma Enquiries Desk (Separate from Orders)**
+   - Dedicated view displaying **all enquiry details clearly** (Customer Name, Phone Number, Pincode, Area & Delivery Fee, Purpose, Delivery Date, Customer Notes, Uploaded Photos/PDFs in full resolution, Item Availability & Price Worksheet, and Enquiry Status) — completely separated from direct Orders.
 3. **Prepaid Order Fulfillment Center**
-   - Prepaid-only orders list with Status tabs, **Pincode Filter** for local dispatch batching, payment status badge, referral discount & Purohit commission readout, status timeline progression, and **Printable Tax Invoice & Packing Slip**.
+   - Prepaid-only orders list with Status tabs, **Pincode Filter** for dispatch grouping, referral discount & commission readout, status progression, and **Printable Tax Invoice & Packing Slip**.
 4. **Master Item (BOM), Category & Puja Kit Builder**
-   - Manage Samagri Categories & Master Products (pricing, units, step quantities, stock).
-   - Compose Puja Kits & Variant Tiers by picking Master Items + configuring Puja-specific Suggested Add-ons.
-   - Manage Other Kriya Karma ceremony packages.
-5. **Pincodes & Delivery Amount Manager (In-House Delivery Control)**
-   - Manage serviceable 6-digit pincodes, bilingual area names, per-pincode **Delivery Amount (`₹`)**, **Free Delivery Minimum Order (`₹`)**, ETA days, 1-click Active/Inactive toggle, and **Bulk Fee Update** across multiple pincodes.
-6. **Referral & Customer Discount Code Manager**
-   - Create/manage Purohit & Partner codes (e.g., `UST001`).
-   - Configure **Percentage (`%`)** or **Fixed (`₹`)** customer discounts, minimum order / maximum cap rules, and Purohit commission percentage (`%`), plus live redemptions, referral sales, and commission accrued tracking.
-7. **Bilingual CMS, Cultural Utilities & Store Settings**
-   - Side-by-side English & Bengali translation manager, Panjika / Horoscope / Bengali Calendar editor, and global store parameters (SLA copy, WhatsApp/support phone).
+   - Manage Samagri Categories, Master Items (stock, pricing, units), Puja Kit Tiers composed from Master Items, Puja-specific Suggested Add-ons, and Kriya Karma packages.
+5. **Pincodes & Delivery Amount Manager**
+   - Manage serviceable 6-digit pincodes, bilingual area names, per-pincode **Delivery Amount (`₹`)**, **Free Delivery Minimum Order (`₹`)**, delivery ETA days, active toggles, and Bulk Fee Updates.
+6. **Referral, Customer Discount & Purohit Bank Manager**
+   - Create referral codes (`UST001`), configure **Percentage (`%`) or Fixed (`₹`)** customer discounts, store **Purohit Bank Details** (Account Holder Name, Bank Name, Account Number, IFSC Code, UPI ID), and track sales & Purohit commissions earned.
+7. **Bilingual CMS, Panjika/Calendar CMS & Store Settings**
+   - Manage English/Bengali UI strings, daily Panjika/Horoscope/Calendar entries, static page info, and store parameters.
 
 ---
 
-### D. Public Frontend Website & Gateway/Store Compliance
+### D. Frontend Website & Compliance Pages
 
-1. **Bilingual Landing Page (`/` — English & বাংলা)**
-   - Showcase Karma Puja Kits, Kriya Karma ceremonies, Individual Samagri, Custom List Enquiry steps, live Today’s Panjika card, live Pincode Delivery Fee checker widget, WhatsApp chat link, and Play Store / App Store download CTAs.
-2. **Mandatory Legal & Store Policy Pages**
-   - Dedicated pages required for Razorpay KYC, Google Play Store, and Apple App Store verification:
-     - Privacy Policy (`/privacy-policy`)
-     - Terms & Conditions (`/terms-and-conditions`)
-     - Shipping & Delivery Policy (`/shipping-policy`)
-     - Cancellation & No-Return Policy (`/refund-policy`)
+1. **Bilingual Landing Page (`/` — English & বাংলা):** Live Puja Kits, Kriya Karma & Samagri showcases, Today’s Panjika card, live Pincode Delivery Fee checker, Custom Enquiry overview, About/Contact info, and App Store / Play Store links.
+2. **Mandatory Policy Pages:** Privacy Policy, Terms & Conditions, Shipping & Delivery Policy, and Cancellation & No-Return Policy (for Razorpay KYC, Google Play Store & Apple App Store approval).
 
 ---
 
-## 3. Cost Estimation Breakdown — ₹80,000
+## 2. Project Cost Summary
 
-| # | Module / Workstream | Key Deliverables Included | Estimated Cost (INR) |
-|---|---|---|---|
-| **1** | **Mobile App: Core UI, Bilingual & Utilities** | Welcome EN/BN flow, Panjika/Horoscope/Calendar screens, Side-Menu Search, WhatsApp FAB bottom nav, Push/Notification feed | **₹6,000** |
-| **2** | **Mobile App: Catalog, Kit Details & Store** | All Puja Grid, Homely/Idol variants, Hero carousel, Star ratings, `What Inside` checklist, PDF list download, Kriya Karma & `Shop All` samagri | **₹9,000** |
-| **3** | **Mobile App: Custom Enquiry Upload** | `Type Purpose` form, Multi-photo Camera/Gallery & PDF uploader (`View`, `Delete`, `Add More`), guest enquiry confirmation | **₹5,000** |
-| **4** | **Mobile App: Guest Checkout, Referral & Prepaid Pay** | Zero-login 4-step checkout, Live Pincode fee check & subtotal sum, 6-box Referral Code (`UST001`), Razorpay UPI/QR SDK, Guest Order Tracking | **₹12,000** |
-| **5** | **Backend REST API & MySQL 8 Database** | 28-table MySQL `utf8mb4` architecture, full CI4 REST API, Swagger/OpenAPI docs, Pincode fee engine, Referral discount/commission engine | **₹14,000** |
-| **6** | **Payment Gateway Webhook Automation** | Razorpay order creation, signature verification & automated payment status webhook for prepaid-only checkout | **₹4,000** |
-| **7** | **Web Admin Panel (Full Operations Suite)** | Dashboard, Separate Custom Enquiries Desk (Call/WhatsApp & availability sheet), Prepaid Orders & Invoice Slip, BOM Puja/Samagri CMS, Pincodes & Delivery Manager, Referral/Discount Code Manager, Bilingual CMS & Settings | **₹18,000** |
-| **8** | **Frontend Landing Page & Legal Policies** | Bilingual (`EN/BN`) Website at `/`, Live Panjika & Pincode Checker, Privacy/Terms/Shipping/No-Return Policy pages | **₹7,000** |
-| **9** | **Deployment, Testing & Store Submission Support** | Hostinger server setup, SSL (`HTTPS`), MySQL deployment, end-to-end QA, Android APK/AAB & iOS build/submission support | **₹5,000** |
-| | **TOTAL PROJECT INVESTMENT** | **Complete End-to-End Platform (App + API + Admin + Website)** | **₹80,000** |
+| Workstream | Scope Covered | Amount (INR) |
+|---|---|---|
+| **Mobile Application (Android & iOS)** | Complete Flutter App matching Figma design (Bilingual EN/BN, Utilities, Dynamic Menu & Static Pages, Catalog, Kit Details, Custom Enquiry Upload, Address-First Guest Checkout, Referral Discount, Prepaid UPI/QR Payment & Tracking) | **₹32,000** |
+| **Backend REST API & Database** | MySQL 8 `utf8mb4` Database, CI4 REST APIs, Live Pincode Delivery Engine, Referral/Commission Logic, Razorpay Prepaid Gateway & Webhook | **₹18,000** |
+| **Web Admin Panel & Frontend Website** | Full Admin Operations Portal (Separate Custom Enquiries, Prepaid Orders, BOM Kits, Pincodes, Purohit Bank & Referrals, Bilingual/Panjika CMS) + Bilingual Landing Page & Legal Policy Pages | **₹25,000** |
+| **Deployment, QA & Store Support** | Hosting & SSL Setup, End-to-End Testing, Android APK/AAB & iOS Build / Store Submission Support | **₹5,000** |
+| **Total Project Cost** | | **₹80,000** |
+| **Less: Advance Already Paid** | | **- ₹5,000** |
+| **Balance Payable** | | **₹75,000** |
 
 ---
 
-## 4. Suggested Payment Schedule (Milestones)
+## 3. Client-Side Third-Party Accounts *(Direct at Actuals)*
 
-| Milestone | Stage | Share | Amount |
-|---|---|---|---|
-| **Milestone 1** | Project Kickoff & Final Scope Approval (Backend, DB & Admin Panel Demo) | 30% | **₹24,000** |
-| **Milestone 2** | Mobile App Core UI + Catalog + Custom Enquiry + Pincode & Referral Checkout Integration (APK Demo) | 40% | **₹32,000** |
-| **Milestone 3** | Live Server Deployment, Razorpay Prepaid Integration, Final QA & Play Store / App Store Submission | 30% | **₹24,000** |
-
----
-
-## 5. Client Responsibilities & Third-Party Fees *(At Actuals)*
-
-The following accounts and direct third-party charges remain under the client’s ownership:
-- **Domain & Hosting:** Domain name + Hostinger Business Web Hosting (India datacenter).
-- **Payment Gateway:** Razorpay Merchant Account KYC *(standard gateway TDR applies per transaction)*.
-- **App Store Accounts:** Google Play Console ($25 one-time) & Apple Developer Program ($99/year).
-- **Optional Future Add-ons *(Outside ₹80,000 Base Scope)*:** Automated Purohit bank disbursal via **RazorpayX Payouts API**, or third-party automated WhatsApp Business API template billing.
+- Domain Name & Hosting (e.g., Hostinger Business Web Hosting)
+- Razorpay Merchant Account KYC *(standard gateway charges per transaction)*
+- Google Play Console ($25 one-time) & Apple Developer Program ($99/year)
+- **WhatsApp Support Number Only (₹0 / No Paid API Needed):** Floating WhatsApp & Help chat uses a free direct link (`wa.me`) to the client's regular WhatsApp / free WhatsApp Business number (editable in Admin Store Settings). No paid WhatsApp Business API subscription is required unless automated server-triggered WhatsApp bots are requested in the future.

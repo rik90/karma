@@ -388,6 +388,40 @@ class AdminPanelController extends BaseController
     }
 
     /**
+     * GET /admin/pages
+     * Static Menu & Legal Pages CMS (About Us, Privacy Policy, Terms, etc.)
+     */
+    public function pages()
+    {
+        if ($redirect = $this->checkAuth()) return $redirect;
+
+        $db = \Config\Database::connect();
+        $pages = $db->table('app_pages')->orderBy('sort_order', 'ASC')->get()->getResultArray();
+
+        return view('admin/pages', [
+            'pages' => $pages,
+            'title' => 'Pages & About Us CMS'
+        ]);
+    }
+
+    /**
+     * GET /admin/notifications
+     * Broadcast Alerts & Festival Notifications Manager
+     */
+    public function notifications()
+    {
+        if ($redirect = $this->checkAuth()) return $redirect;
+
+        $db = \Config\Database::connect();
+        $notifications = $db->table('notifications')->orderBy('id', 'DESC')->get()->getResultArray();
+
+        return view('admin/notifications', [
+            'notifications' => $notifications,
+            'title'         => 'App Notifications'
+        ]);
+    }
+
+    /**
      * GET /admin/settings
      * Store Configurations & Pincode Overview
      */

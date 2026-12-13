@@ -57,6 +57,10 @@ class AdminReferralController extends BaseApiController
             'owner_phone'             => trim((string)($input['owner_phone'] ?? '')) ?: null,
             'owner_type'              => $ownerType,
             'upi_or_bank'             => trim((string)($input['upi_or_bank'] ?? '')) ?: null,
+            'bank_account_holder'     => trim((string)($input['bank_account_holder'] ?? '')) ?: null,
+            'bank_name'               => trim((string)($input['bank_name'] ?? '')) ?: null,
+            'bank_account_number'     => trim((string)($input['bank_account_number'] ?? '')) ?: null,
+            'bank_ifsc'               => strtoupper(trim((string)($input['bank_ifsc'] ?? ''))) ?: null,
             'discount_type'           => $discountType,
             'discount_value'          => round($discountValue, 2),
             'min_order_amount'        => round($minOrder, 2),
@@ -125,6 +129,18 @@ class AdminReferralController extends BaseApiController
         }
         if (isset($input['upi_or_bank'])) {
             $update['upi_or_bank'] = trim((string)$input['upi_or_bank']) ?: null;
+        }
+        if (isset($input['bank_account_holder'])) {
+            $update['bank_account_holder'] = trim((string)$input['bank_account_holder']) ?: null;
+        }
+        if (isset($input['bank_name'])) {
+            $update['bank_name'] = trim((string)$input['bank_name']) ?: null;
+        }
+        if (isset($input['bank_account_number'])) {
+            $update['bank_account_number'] = trim((string)$input['bank_account_number']) ?: null;
+        }
+        if (isset($input['bank_ifsc'])) {
+            $update['bank_ifsc'] = strtoupper(trim((string)$input['bank_ifsc'])) ?: null;
         }
         if (isset($input['discount_type']) && in_array($input['discount_type'], ['fixed', 'percentage'], true)) {
             $update['discount_type'] = $input['discount_type'];

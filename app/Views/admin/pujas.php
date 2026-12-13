@@ -346,6 +346,14 @@
         <label class="block font-semibold text-gray-700 mb-1">Subtitle (BN বাংলা)</label>
         <input type="text" id="edit_subtitle_bn" class="w-full border border-gray-200 rounded p-2 text-xs bn-font">
       </div>
+      <div>
+        <label class="block font-semibold text-gray-700 mb-1">Primary Box Image URL</label>
+        <input type="text" id="edit_box_image_url" class="w-full border border-gray-200 rounded p-2 text-xs" placeholder="https://...">
+      </div>
+      <div>
+        <label class="block font-semibold text-gray-700 mb-1">Carousel Gallery URLs (one per line)</label>
+        <textarea id="edit_gallery_urls" rows="3" class="w-full border border-gray-200 rounded p-2 text-xs" placeholder="https://.../slide2.jpg&#10;https://.../slide3.jpg"></textarea>
+      </div>
 
       <div class="pt-3 border-t border-gray-100 flex items-center justify-end gap-3">
         <button type="button" onclick="document.getElementById('edit-variant-modal').classList.add('hidden')" class="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded text-xs font-semibold">Cancel</button>
@@ -637,7 +645,7 @@
         method: 'DELETE'
       });
       const data = await resp.json();
-      if (data.status === 'success') {
+      if (resp.ok && (data.success || data.status === 'success')) {
         window.location.reload();
       } else {
         alert(data.message || 'Error deleting item');
@@ -656,12 +664,22 @@
     document.getElementById('edit_variant_stock').value = v.stock_qty || 100;
     document.getElementById('edit_subtitle_en').value = v.subtitle_en || '';
     document.getElementById('edit_subtitle_bn').value = v.subtitle_bn || '';
+    document.getElementById('edit_box_image_url').value = v.box_image_url || '';
+    let gal = [];
+    if (v.gallery_urls) {
+      try { gal = Array.isArray(v.gallery_urls) ? v.gallery_urls : JSON.parse(v.gallery_urls); } catch(e) {}
+    }
+    document.getElementById('edit_gallery_urls').value = Array.isArray(gal) ? gal.join('\n') : '';
     document.getElementById('edit-variant-modal').classList.remove('hidden');
   }
 
   async function saveEditedVariant(e) {
     e.preventDefault();
     const variantId = document.getElementById('edit_variant_id').value;
+    const galleryLines = document.getElementById('edit_gallery_urls').value
+      .split(/\r?\n/)
+      .map(s => s.trim())
+      .filter(Boolean);
     const payload = {
       tier_name_en: document.getElementById('edit_tier_en').value,
       tier_name_bn: document.getElementById('edit_tier_bn').value,
@@ -669,6 +687,8 @@
       stock_qty: parseInt(document.getElementById('edit_variant_stock').value),
       subtitle_en: document.getElementById('edit_subtitle_en').value,
       subtitle_bn: document.getElementById('edit_subtitle_bn').value,
+      box_image_url: document.getElementById('edit_box_image_url').value.trim(),
+      gallery_urls: galleryLines,
     };
 
     try {
@@ -678,7 +698,7 @@
         body: JSON.stringify(payload)
       });
       const data = await resp.json();
-      if (data.status === 'success') {
+      if (resp.ok && (data.success || data.status === 'success')) {
         window.location.reload();
       } else {
         alert(data.message || 'Error updating variant');
@@ -696,7 +716,7 @@
         method: 'DELETE'
       });
       const data = await resp.json();
-      if (data.status === 'success') {
+      if (resp.ok && (data.success || data.status === 'success')) {
         window.location.reload();
       } else {
         alert(data.message || 'Error deleting variant');
@@ -741,7 +761,7 @@
         body: JSON.stringify(payload)
       });
       const data = await resp.json();
-      if (data.status === 'success') {
+      if (resp.ok && (data.success || data.status === 'success')) {
         window.location.reload();
       } else {
         alert(data.message || 'Error updating puja');
@@ -759,7 +779,7 @@
         method: 'DELETE'
       });
       const data = await resp.json();
-      if (data.status === 'success') {
+      if (resp.ok && (data.success || data.status === 'success')) {
         window.location.reload();
       } else {
         alert(data.message || 'Error deleting puja');
@@ -796,7 +816,7 @@
         body: JSON.stringify({ item_ids: checked })
       });
       const data = await resp.json();
-      if (data.status === 'success') {
+      if (resp.ok && (data.success || data.status === 'success')) {
         window.location.reload();
       } else {
         alert(data.message || 'Error updating suggested add-ons');
@@ -813,7 +833,7 @@
         method: 'DELETE'
       });
       const data = await resp.json();
-      if (data.status === 'success') {
+      if (resp.ok && (data.success || data.status === 'success')) {
         window.location.reload();
       } else {
         alert(data.message || 'Error removing add-on');
@@ -836,7 +856,7 @@
         body: JSON.stringify(payload)
       });
       const data = await resp.json();
-      if (data.status === 'success') {
+      if (resp.ok && (data.success || data.status === 'success')) {
         window.location.reload();
       } else {
         alert('Error: ' + data.message);
@@ -864,7 +884,7 @@
         })
       });
       const data = await resp.json();
-      if (data.status === 'success') {
+      if (resp.ok && (data.success || data.status === 'success')) {
         window.location.reload();
       } else {
         alert('Error: ' + data.message);

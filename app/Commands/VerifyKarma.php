@@ -37,6 +37,8 @@ class VerifyKarma extends BaseCommand
             'pincodes'               => 'Serviceable Pincodes',
             'coupons'                => 'Discount Coupons',
             'referral_codes'         => 'Referral & Purohit Codes',
+            'app_pages'              => 'Static & Policy Pages',
+            'notifications'          => 'App Notifications',
             'orders'                 => 'Orders'
         ];
 
@@ -134,10 +136,13 @@ class VerifyKarma extends BaseCommand
             'admin/utilities',
             'admin/referrals',
             'admin/pincodes',
+            'admin/pages',
+            'admin/notifications',
             'admin/settings',
             'admin/invoice',
             'frontend/landing',
-            'frontend/policy'
+            'frontend/policy',
+            'frontend/puja_checklist'
         ];
 
         foreach ($views as $v) {

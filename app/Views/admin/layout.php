@@ -79,6 +79,8 @@
           ['route' => 'admin/kriya-karma', 'label' => 'Other Kriya Karma', 'icon' => 'flame', 'badge' => null],
           ['route' => 'admin/referrals', 'label' => 'Referral & Discounts', 'icon' => 'ticket', 'badge' => null],
           ['route' => 'admin/translations', 'label' => 'Bilingual CMS (EN/BN)', 'icon' => 'languages', 'badge' => null],
+          ['route' => 'admin/pages', 'label' => 'Pages & About Us', 'icon' => 'file-text', 'badge' => null],
+          ['route' => 'admin/notifications', 'label' => 'Notifications', 'icon' => 'bell', 'badge' => null],
           ['route' => 'admin/utilities', 'label' => 'Panjika & Calendar', 'icon' => 'calendar', 'badge' => null],
           ['route' => 'admin/pincodes', 'label' => 'Pincodes & Delivery', 'icon' => 'map-pin', 'badge' => null],
           ['route' => 'admin/settings', 'label' => 'Store Settings', 'icon' => 'settings', 'badge' => null],

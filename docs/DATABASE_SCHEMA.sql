@@ -182,7 +182,7 @@ CREATE TABLE `puja_variants` (
   `stock_qty` INT NOT NULL DEFAULT 100,
   `item_count` INT NOT NULL DEFAULT 28,
   `box_image_url` VARCHAR(500) NOT NULL,
-  `gallery_images` JSON NULL,
+  `gallery_urls` JSON NULL,
   `rating_avg` DECIMAL(3,2) NOT NULL DEFAULT 5.00,
   `review_count` INT UNSIGNED NOT NULL DEFAULT 0,
   `sort_order` INT NOT NULL DEFAULT 0,
@@ -441,6 +441,10 @@ CREATE TABLE `referral_codes` (
   `owner_phone` VARCHAR(20) NULL,
   `owner_type` ENUM('purohit', 'partner', 'promo') NOT NULL DEFAULT 'purohit',
   `upi_or_bank` VARCHAR(150) NULL,
+  `bank_account_holder` VARCHAR(120) NULL,
+  `bank_name` VARCHAR(120) NULL,
+  `bank_account_number` VARCHAR(50) NULL,
+  `bank_ifsc` VARCHAR(20) NULL,
   `discount_type` ENUM('fixed', 'percentage') NOT NULL DEFAULT 'percentage',
   `discount_value` DECIMAL(10,2) NOT NULL DEFAULT 0.00,
   `min_order_amount` DECIMAL(10,2) NOT NULL DEFAULT 0.00,
@@ -704,6 +708,27 @@ CREATE TABLE `product_reviews` (
   CONSTRAINT `fk_reviews_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_reviews_puja` FOREIGN KEY (`puja_id`) REFERENCES `pujas` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_reviews_variant` FOREIGN KEY (`variant_id`) REFERENCES `puja_variants` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- -------------------------------------------------------------
+-- 28. APP_PAGES (Dynamic Static Pages / Menu Policies / About Us)
+-- -------------------------------------------------------------
+DROP TABLE IF EXISTS `app_pages`;
+CREATE TABLE `app_pages` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `slug` VARCHAR(100) NOT NULL,
+  `title_en` VARCHAR(200) NOT NULL,
+  `title_bn` VARCHAR(200) NOT NULL,
+  `content_en` MEDIUMTEXT NOT NULL,
+  `content_bn` MEDIUMTEXT NOT NULL,
+  `show_in_menu` TINYINT(1) NOT NULL DEFAULT 1,
+  `sort_order` INT NOT NULL DEFAULT 0,
+  `is_active` TINYINT(1) NOT NULL DEFAULT 1,
+  `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  `updated_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_app_pages_slug` (`slug`),
+  KEY `idx_app_pages_menu` (`is_active`, `show_in_menu`, `sort_order`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 SET FOREIGN_KEY_CHECKS = 1;

@@ -7,6 +7,64 @@ use App\Controllers\Api\BaseApiController;
 class CustomListController extends BaseApiController
 {
     /**
+     * GET /api/v1/custom-lists/occasions
+     * Dynamic options for "Select Occasion" dropdown in Upload Custom Kriya Karma List sheet.
+     */
+    public function occasions()
+    {
+        $lang = $this->getLanguage();
+        $db = \Config\Database::connect();
+
+        $occasions = [];
+
+        $kriya = $db->table('kriya_karma_packages')
+            ->select('slug, title_en, title_bn')
+            ->where('is_active', 1)
+            ->where('deleted_at', null)
+            ->orderBy('sort_order', 'ASC')
+            ->get()
+            ->getResultArray();
+
+        foreach ($kriya as $k) {
+            $occasions[] = [
+                'key'      => $k['slug'],
+                'type'     => 'kriya_karma',
+                'label_en' => $k['title_en'],
+                'label_bn' => $k['title_bn'],
+                'label'    => ($lang === 'bn') ? $k['title_bn'] : $k['title_en'],
+            ];
+        }
+
+        $pujas = $db->table('pujas')
+            ->select('slug, name_en, name_bn')
+            ->where('is_active', 1)
+            ->where('deleted_at', null)
+            ->orderBy('sort_order', 'ASC')
+            ->get()
+            ->getResultArray();
+
+        foreach ($pujas as $p) {
+            $occasions[] = [
+                'key'      => $p['slug'],
+                'type'     => 'puja',
+                'label_en' => $p['name_en'],
+                'label_bn' => $p['name_bn'],
+                'label'    => ($lang === 'bn') ? $p['name_bn'] : $p['name_en'],
+            ];
+        }
+
+        $occasions[] = [
+            'key'      => 'other',
+            'type'     => 'custom',
+            'label_en' => 'Other Puja / Custom Ritual',
+            'label_bn' => 'অন্যান্য পূজা / নিজস্ব অনুষ্ঠান',
+            'label'    => ($lang === 'bn') ? 'অন্যান্য পূজা / নিজস্ব অনুষ্ঠান' : 'Other Puja / Custom Ritual',
+        ];
+
+        return $this->respondSuccess($occasions, 'Occasions loaded');
+    }
+
+    /**
      * POST /api/v1/custom-lists
      * Upload handwritten / printed puja lists (multipart/form-data with multiple images/PDFs)
      */
@@ -18,7 +76,7 @@ class CustomListController extends BaseApiController
         $customerName  = trim($this->request->getPost('customer_name') ?? '');
         $customerPhone = trim($this->request->getPost('customer_phone') ?? '');
         $pincode       = trim($this->request->getPost('delivery_pincode') ?? '');
-        $purpose       = trim($this->request->getPost('purpose') ?? '');
+        $purpose       = trim((string)($this->request->getPost('purpose') ?? $this->request->getPost('occasion') ?? ''));
         $deliveryDate  = $this->request->getPost('preferred_delivery_date');
         $notes         = $this->request->getPost('customer_notes');
 

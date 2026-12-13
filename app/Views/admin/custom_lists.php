@@ -80,16 +80,8 @@
             <?php endif; ?>
           </div>
 
-          <!-- Executive Contact & Status Controls -->
+          <!-- Enquiry Status & Delete Controls -->
           <div class="flex flex-wrap items-center gap-2">
-            <a href="tel:<?= esc($list['customer_phone']) ?>" class="px-3 py-1.5 bg-gray-900 hover:bg-black text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 transition">
-              <i data-lucide="phone" class="w-3.5 h-3.5"></i>
-              <span>Call Customer</span>
-            </a>
-            <a href="https://wa.me/<?= esc($cleanDigits) ?>" target="_blank" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 transition">
-              <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
-              <span>WhatsApp</span>
-            </a>
             <select onchange="quickUpdateEnquiryStatus(<?= (int)$list['id'] ?>, this.value)" class="px-2.5 py-1.5 border border-gray-300 rounded-lg text-xs font-medium bg-white focus:outline-hidden focus:border-karma-crimson">
               <option value="submitted" <?= $list['status'] === 'submitted' ? 'selected' : '' ?>>Status: New Enquiry</option>
               <option value="reviewing" <?= $list['status'] === 'reviewing' ? 'selected' : '' ?>>Status: In Review</option>

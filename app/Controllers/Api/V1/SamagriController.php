@@ -50,6 +50,16 @@ class SamagriController extends BaseApiController
             $builder->where('is_featured', 1);
         }
 
+        $search = trim((string)($this->request->getGet('search') ?? ''));
+        if ($search !== '') {
+            $builder->groupStart()
+                ->like('name_en', $search)
+                ->orLike('name_bn', $search)
+                ->orLike('desc_en', $search)
+                ->orLike('desc_bn', $search)
+                ->groupEnd();
+        }
+
         $items = $builder->get()->getResultArray();
 
         $items = $this->formatBilingualRows($items, ['name', 'desc', 'unit_label', 'qty_suffix'], $lang);

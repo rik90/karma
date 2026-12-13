@@ -5,12 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <?php
     $titles = [
+      'about'    => 'About Us',
+      'about-us' => 'About Us',
       'privacy'  => 'Privacy Policy',
       'terms'    => 'Terms & Conditions',
       'shipping' => 'Shipping & Delivery Policy',
       'refund'   => 'Cancellation & No-Return Policy',
     ];
-    $pageTitle = $titles[$slug] ?? 'Privacy Policy';
+    $pageTitle = !empty($page)
+        ? ($lang === 'bn' ? $page['title_bn'] : $page['title_en'])
+        : ($titles[$slug] ?? 'Privacy Policy');
     $supportPhone = $settings['support_phone'] ?? '+91 98300 12345';
   ?>
   <title><?= esc($pageTitle) ?> — Karma (কর্ম)</title>
@@ -51,7 +55,11 @@
         <p class="text-xs text-gray-400 mt-1">Last updated: <?= date('F Y') ?> • Support Helpline: <?= esc($supportPhone) ?></p>
       </div>
 
-      <?php if ($slug === 'privacy'): ?>
+      <?php if (!empty($page)): ?>
+        <div class="space-y-4 text-sm leading-relaxed text-gray-600 whitespace-pre-line">
+          <?= esc($lang === 'bn' ? $page['content_bn'] : $page['content_en']) ?>
+        </div>
+      <?php elseif ($slug === 'privacy'): ?>
         <div class="space-y-3 text-sm leading-relaxed text-gray-600">
           <p><strong>1. Information We Collect:</strong> Karma collects only the details required to deliver your Puja Kit and Dashakarma orders—specifically your Name, Phone Number, Delivery Address, Pincode, and any custom handwritten list photos/PDFs you choose to submit for an enquiry.</p>
           <p><strong>2. No Mandatory Account Required:</strong> Guests can browse, check pincodes, submit custom Dashakarma enquiries, and place prepaid orders without creating an account or password.</p>

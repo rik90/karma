@@ -97,8 +97,14 @@
                 <?php if (!empty($ref['owner_phone'])): ?>
                   <div class="text-[11px] text-gray-500 font-mono"><?= esc($ref['owner_phone']) ?></div>
                 <?php endif; ?>
+                <?php if (!empty($ref['bank_account_number'])): ?>
+                  <div class="text-[10px] text-gray-500 mt-0.5">
+                    <?= esc($ref['bank_name'] ?? 'Bank') ?> &bull; A/C: <span class="font-mono"><?= esc($ref['bank_account_number']) ?></span>
+                    <?= !empty($ref['bank_ifsc']) ? ' (' . esc($ref['bank_ifsc']) . ')' : '' ?>
+                  </div>
+                <?php endif; ?>
                 <?php if (!empty($ref['upi_or_bank'])): ?>
-                  <div class="text-[10px] text-gray-400 mt-0.5">UPI/Bank: <?= esc($ref['upi_or_bank']) ?></div>
+                  <div class="text-[10px] text-gray-400 mt-0.5">UPI: <?= esc($ref['upi_or_bank']) ?></div>
                 <?php endif; ?>
               </td>
               <td class="py-3.5 px-4">
@@ -193,9 +199,32 @@
         </div>
       </div>
 
-      <div>
-        <label class="block font-semibold text-gray-700 mb-1">UPI ID / Bank Account Details (optional)</label>
-        <input type="text" id="ref_upi" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-karma-crimson focus:outline-hidden" placeholder="e.g. umesh@okicici or A/C + IFSC">
+      <div class="bg-blue-50/50 p-3.5 rounded-lg border border-blue-100 space-y-2.5">
+        <div class="font-bold text-gray-800 text-[11px] uppercase tracking-wider">Purohit / Partner Bank &amp; Payout Details</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-gray-700 mb-1">Account Holder Name</label>
+            <input type="text" id="ref_bank_holder" class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white focus:border-karma-crimson focus:outline-hidden" placeholder="Umesh Chakraborty">
+          </div>
+          <div>
+            <label class="block font-semibold text-gray-700 mb-1">Bank Name</label>
+            <input type="text" id="ref_bank_name" class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white focus:border-karma-crimson focus:outline-hidden" placeholder="State Bank of India">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block font-semibold text-gray-700 mb-1">Account Number</label>
+            <input type="text" id="ref_bank_account" class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white font-mono focus:border-karma-crimson focus:outline-hidden" placeholder="123456789012">
+          </div>
+          <div>
+            <label class="block font-semibold text-gray-700 mb-1">IFSC Code</label>
+            <input type="text" id="ref_bank_ifsc" oninput="this.value=this.value.toUpperCase()" class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white font-mono uppercase focus:border-karma-crimson focus:outline-hidden" placeholder="SBIN0001234">
+          </div>
+          <div>
+            <label class="block font-semibold text-gray-700 mb-1">UPI ID (optional)</label>
+            <input type="text" id="ref_upi" class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white focus:border-karma-crimson focus:outline-hidden" placeholder="umesh@okicici">
+          </div>
+        </div>
       </div>
 
       <div class="bg-gray-50 p-3.5 rounded-lg border border-gray-200 space-y-3">
@@ -290,6 +319,10 @@ function editReferral(ref) {
   document.getElementById('ref_owner_name').value = ref.owner_name || '';
   document.getElementById('ref_owner_phone').value = ref.owner_phone || '';
   document.getElementById('ref_upi').value = ref.upi_or_bank || '';
+  document.getElementById('ref_bank_holder').value = ref.bank_account_holder || '';
+  document.getElementById('ref_bank_name').value = ref.bank_name || '';
+  document.getElementById('ref_bank_account').value = ref.bank_account_number || '';
+  document.getElementById('ref_bank_ifsc').value = ref.bank_ifsc || '';
   document.getElementById('ref_discount_type').value = ref.discount_type || 'percentage';
   document.getElementById('ref_discount_value').value = ref.discount_value ?? '0';
   document.getElementById('ref_min_order').value = ref.min_order_amount ?? '0';
@@ -314,6 +347,10 @@ async function saveReferral(e) {
     owner_name: document.getElementById('ref_owner_name').value.trim(),
     owner_phone: document.getElementById('ref_owner_phone').value.trim(),
     upi_or_bank: document.getElementById('ref_upi').value.trim(),
+    bank_account_holder: document.getElementById('ref_bank_holder').value.trim(),
+    bank_name: document.getElementById('ref_bank_name').value.trim(),
+    bank_account_number: document.getElementById('ref_bank_account').value.trim(),
+    bank_ifsc: document.getElementById('ref_bank_ifsc').value.trim().toUpperCase(),
     discount_type: document.getElementById('ref_discount_type').value,
     discount_value: parseFloat(document.getElementById('ref_discount_value').value) || 0,
     min_order_amount: parseFloat(document.getElementById('ref_min_order').value) || 0,
