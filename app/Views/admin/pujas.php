@@ -347,12 +347,30 @@
         <input type="text" id="edit_subtitle_bn" class="w-full border border-gray-200 rounded p-2 text-xs bn-font">
       </div>
       <div>
-        <label class="block font-semibold text-gray-700 mb-1">Primary Box Image URL</label>
-        <input type="text" id="edit_box_image_url" class="w-full border border-gray-200 rounded p-2 text-xs" placeholder="https://...">
+        <label class="block font-semibold text-gray-700 mb-1.5">Kit Box Image</label>
+        <div class="flex items-center gap-3 p-2.5 bg-gray-50 border border-gray-200 rounded-lg">
+          <img id="edit_box_image_preview" src="<?= base_url('images/puja_box.jpg') ?>" class="w-12 h-12 rounded-lg object-cover border border-gray-200 bg-white flex-shrink-0">
+          <div class="flex-1 min-w-0">
+            <input type="hidden" id="edit_box_image_url">
+            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-gray-100 border border-gray-300 rounded-md font-semibold text-gray-700 cursor-pointer transition">
+              <i data-lucide="upload" class="w-3.5 h-3.5 text-karma-crimson"></i>
+              <span>Upload Box Image</span>
+              <input type="file" accept="image/*" class="hidden" onchange="uploadKarmaImage(this, 'edit_box_image_url', 'edit_box_image_preview', 'variants')">
+            </label>
+            <div id="edit_box_image_url_status" class="text-[10px] text-gray-400 mt-1 truncate">PNG/JPG • Uploaded to server</div>
+          </div>
+        </div>
       </div>
       <div>
-        <label class="block font-semibold text-gray-700 mb-1">Carousel Gallery URLs (one per line)</label>
-        <textarea id="edit_gallery_urls" rows="3" class="w-full border border-gray-200 rounded p-2 text-xs" placeholder="https://.../slide2.jpg&#10;https://.../slide3.jpg"></textarea>
+        <div class="flex items-center justify-between mb-1">
+          <label class="block font-semibold text-gray-700">Carousel Gallery Images (optional)</label>
+          <label class="inline-flex items-center gap-1 text-[11px] font-semibold text-karma-crimson hover:underline cursor-pointer">
+            <i data-lucide="plus-circle" class="w-3 h-3"></i>
+            <span>Upload Slide</span>
+            <input type="file" accept="image/*" class="hidden" onchange="uploadGallerySlide(this)">
+          </label>
+        </div>
+        <textarea id="edit_gallery_urls" rows="2" class="w-full border border-gray-200 rounded p-2 text-[11px] font-mono" placeholder="Uploaded slide paths appear here (one per line)"></textarea>
       </div>
 
       <div class="pt-3 border-t border-gray-100 flex items-center justify-end gap-3">
@@ -398,14 +416,25 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-2 gap-3">
-        <div>
-          <label class="block font-semibold text-gray-700 mb-1">Icon URL</label>
-          <input type="text" id="edit_puja_icon" class="w-full border border-gray-200 rounded p-2 text-xs">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-start">
+        <div class="sm:col-span-2">
+          <label class="block font-semibold text-gray-700 mb-1.5">Puja Kit Icon / Image</label>
+          <div class="flex items-center gap-3 p-2.5 bg-gray-50 border border-gray-200 rounded-lg">
+            <img id="edit_puja_icon_preview" src="<?= base_url('images/puja_box.jpg') ?>" class="w-12 h-12 rounded-lg object-contain bg-white p-1 border border-gray-200 flex-shrink-0">
+            <div class="flex-1 min-w-0">
+              <input type="hidden" id="edit_puja_icon">
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-gray-100 border border-gray-300 rounded-md font-semibold text-gray-700 cursor-pointer transition">
+                <i data-lucide="upload" class="w-3.5 h-3.5 text-karma-crimson"></i>
+                <span>Upload Image</span>
+                <input type="file" accept="image/*" class="hidden" onchange="uploadKarmaImage(this, 'edit_puja_icon', 'edit_puja_icon_preview', 'pujas')">
+              </label>
+              <div id="edit_puja_icon_status" class="text-[10px] text-gray-400 mt-1 truncate">PNG (transparent) or JPG</div>
+            </div>
+          </div>
         </div>
         <div>
-          <label class="block font-semibold text-gray-700 mb-1">Sort Order</label>
-          <input type="number" id="edit_puja_sort" class="w-full border border-gray-200 rounded p-2 text-xs">
+          <label class="block font-semibold text-gray-700 mb-1.5">Sort Order</label>
+          <input type="number" id="edit_puja_sort" class="w-full border border-gray-200 rounded-lg p-2.5 text-xs">
         </div>
       </div>
 
@@ -506,14 +535,25 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-2 gap-3">
-        <div>
-          <label class="block font-semibold text-gray-700 mb-1">Icon URL</label>
-          <input type="text" name="icon_url" value="/images/puja_box.jpg" class="w-full border border-gray-200 rounded p-2 text-xs">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-start">
+        <div class="sm:col-span-2">
+          <label class="block font-semibold text-gray-700 mb-1.5">Puja Kit Icon / Image *</label>
+          <div class="flex items-center gap-3 p-2.5 bg-gray-50 border border-gray-200 rounded-lg">
+            <img id="new_puja_icon_preview" src="<?= base_url('images/puja_box.jpg') ?>" class="w-12 h-12 rounded-lg object-contain bg-white p-1 border border-gray-200 flex-shrink-0">
+            <div class="flex-1 min-w-0">
+              <input type="hidden" name="icon_url" id="new_puja_icon_url" value="/images/puja_box.jpg">
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-gray-100 border border-gray-300 rounded-md font-semibold text-gray-700 cursor-pointer transition">
+                <i data-lucide="upload" class="w-3.5 h-3.5 text-karma-crimson"></i>
+                <span>Upload Image</span>
+                <input type="file" accept="image/*" class="hidden" onchange="uploadKarmaImage(this, 'new_puja_icon_url', 'new_puja_icon_preview', 'pujas')">
+              </label>
+              <div id="new_puja_icon_url_status" class="text-[10px] text-gray-400 mt-1 truncate">PNG (transparent) or JPG</div>
+            </div>
+          </div>
         </div>
         <div>
-          <label class="block font-semibold text-gray-700 mb-1">Sort Order</label>
-          <input type="number" name="sort_order" value="7" class="w-full border border-gray-200 rounded p-2 text-xs">
+          <label class="block font-semibold text-gray-700 mb-1.5">Sort Order</label>
+          <input type="number" name="sort_order" value="7" class="w-full border border-gray-200 rounded-lg p-2.5 text-xs">
         </div>
       </div>
 
@@ -655,6 +695,76 @@
     }
   }
 
+  const KARMA_PUBLIC_BASE = '<?= rtrim(base_url('/'), '/') ?>';
+
+  function resolveKarmaAssetUrl(raw) {
+    const s = (raw || '').trim();
+    if (!s || s.includes('unsplash.com') || s.includes('karma.local')) {
+      return KARMA_PUBLIC_BASE + '/images/puja_box.jpg';
+    }
+    if (s.startsWith('http://') || s.startsWith('https://')) return s;
+    return KARMA_PUBLIC_BASE + '/' + s.replace(/^\/+/, '');
+  }
+
+  async function uploadKarmaImage(fileInput, targetInputId, previewImgId, folder) {
+    const file = fileInput.files && fileInput.files[0];
+    if (!file) return;
+    const statusEl = document.getElementById(targetInputId + '_status');
+    if (statusEl) statusEl.textContent = 'Uploading...';
+
+    const fd = new FormData();
+    fd.append('file', file);
+    fd.append('folder', folder || 'pujas');
+
+    try {
+      const resp = await fetch('<?= site_url('api/v1/admin/media/upload') ?>', {
+        method: 'POST',
+        body: fd
+      });
+      const data = await resp.json();
+      if (resp.ok && data.success && data.data) {
+        const savedPath = data.data.path || data.data.url;
+        document.getElementById(targetInputId).value = savedPath;
+        if (previewImgId) {
+          document.getElementById(previewImgId).src = data.data.url || resolveKarmaAssetUrl(savedPath);
+        }
+        if (statusEl) statusEl.textContent = 'Uploaded: ' + (data.data.original_filename || file.name);
+      } else {
+        if (statusEl) statusEl.textContent = data.message || 'Upload failed';
+        alert(data.message || 'Image upload failed');
+      }
+    } catch (err) {
+      if (statusEl) statusEl.textContent = 'Network error';
+      alert('Network error uploading image');
+    } finally {
+      fileInput.value = '';
+    }
+  }
+
+  async function uploadGallerySlide(fileInput) {
+    const file = fileInput.files && fileInput.files[0];
+    if (!file) return;
+    const fd = new FormData();
+    fd.append('file', file);
+    fd.append('folder', 'variants');
+    try {
+      const resp = await fetch('<?= site_url('api/v1/admin/media/upload') ?>', { method: 'POST', body: fd });
+      const data = await resp.json();
+      if (resp.ok && data.success && data.data) {
+        const box = document.getElementById('edit_gallery_urls');
+        const current = box.value.trim();
+        const savedPath = data.data.path || data.data.url;
+        box.value = current ? (current + '\n' + savedPath) : savedPath;
+      } else {
+        alert(data.message || 'Slide upload failed');
+      }
+    } catch (err) {
+      alert('Network error uploading slide');
+    } finally {
+      fileInput.value = '';
+    }
+  }
+
   // Variant: Edit
   function openEditVariantModal(v) {
     document.getElementById('edit_variant_id').value = v.id;
@@ -664,7 +774,10 @@
     document.getElementById('edit_variant_stock').value = v.stock_qty || 100;
     document.getElementById('edit_subtitle_en').value = v.subtitle_en || '';
     document.getElementById('edit_subtitle_bn').value = v.subtitle_bn || '';
-    document.getElementById('edit_box_image_url').value = v.box_image_url || '';
+    document.getElementById('edit_box_image_url').value = v.box_image_url || '/images/puja_box.jpg';
+    document.getElementById('edit_box_image_preview').src = resolveKarmaAssetUrl(v.box_image_url);
+    const bStatus = document.getElementById('edit_box_image_url_status');
+    if (bStatus) bStatus.textContent = v.box_image_url ? 'Current: ' + v.box_image_url : 'PNG/JPG • Uploaded to server';
     let gal = [];
     if (v.gallery_urls) {
       try { gal = Array.isArray(v.gallery_urls) ? v.gallery_urls : JSON.parse(v.gallery_urls); } catch(e) {}
@@ -733,7 +846,10 @@
     document.getElementById('edit_puja_name_bn').value = p.name_bn || '';
     document.getElementById('edit_puja_short_desc_en').value = p.short_desc_en || '';
     document.getElementById('edit_puja_short_desc_bn').value = p.short_desc_bn || '';
-    document.getElementById('edit_puja_icon').value = p.icon_url || '';
+    document.getElementById('edit_puja_icon').value = p.icon_url || '/images/puja_box.jpg';
+    document.getElementById('edit_puja_icon_preview').src = resolveKarmaAssetUrl(p.icon_url);
+    const pStatus = document.getElementById('edit_puja_icon_status');
+    if (pStatus) pStatus.textContent = p.icon_url ? 'Current: ' + p.icon_url : 'PNG (transparent) or JPG';
     document.getElementById('edit_puja_sort').value = p.sort_order || 0;
     document.getElementById('edit_puja_featured').checked = p.is_featured == 1;
     document.getElementById('edit_puja_active').checked = p.is_active == 1;
