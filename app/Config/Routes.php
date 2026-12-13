@@ -119,11 +119,13 @@ $routes->group('api/v1', static function ($routes) {
         $routes->put('custom-lists/(:num)/status', 'Api\V1\Admin\AdminCustomListController::updateStatus/$1');
         $routes->delete('custom-lists/(:num)', 'Api\V1\Admin\AdminCustomListController::delete/$1');
 
-        // Referral & Customer Discount Codes
+        // Brahman (Purohit) Accounts, Referral Codes & Payouts
         $routes->get('referrals', 'Api\V1\Admin\AdminReferralController::index');
         $routes->post('referrals', 'Api\V1\Admin\AdminReferralController::create');
         $routes->put('referrals/(:num)', 'Api\V1\Admin\AdminReferralController::update/$1');
         $routes->delete('referrals/(:num)', 'Api\V1\Admin\AdminReferralController::delete/$1');
+        $routes->get('referrals/(:num)/payouts', 'Api\V1\Admin\AdminReferralController::payouts/$1');
+        $routes->post('referrals/(:num)/payout', 'Api\V1\Admin\AdminReferralController::recordPayout/$1');
 
         // Order Fulfillment
         $routes->get('orders', 'Api\V1\Admin\AdminOrderController::index');

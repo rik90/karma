@@ -294,7 +294,7 @@ class AdminPanelController extends BaseController
 
         return view('admin/referrals', [
             'referrals' => $referrals,
-            'title'     => 'Referral & Discount Codes'
+            'title'     => 'Brahman Accounts & Payouts'
         ]);
     }
 

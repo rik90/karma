@@ -77,7 +77,7 @@
           ['route' => 'admin/pujas', 'label' => 'Puja Kits Catalog', 'icon' => 'box', 'badge' => null],
           ['route' => 'admin/samagri', 'label' => 'Add-on Samagri', 'icon' => 'layers', 'badge' => null],
           ['route' => 'admin/kriya-karma', 'label' => 'Other Kriya Karma', 'icon' => 'flame', 'badge' => null],
-          ['route' => 'admin/referrals', 'label' => 'Referral & Discounts', 'icon' => 'ticket', 'badge' => null],
+          ['route' => 'admin/referrals', 'label' => 'Brahman Accounts', 'icon' => 'users', 'badge' => null],
           ['route' => 'admin/translations', 'label' => 'Bilingual CMS (EN/BN)', 'icon' => 'languages', 'badge' => null],
           ['route' => 'admin/pages', 'label' => 'Pages & About Us', 'icon' => 'file-text', 'badge' => null],
           ['route' => 'admin/notifications', 'label' => 'Notifications', 'icon' => 'bell', 'badge' => null],

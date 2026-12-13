@@ -439,6 +439,8 @@ CREATE TABLE `referral_codes` (
   `code` VARCHAR(20) NOT NULL,
   `owner_name` VARCHAR(100) NOT NULL,
   `owner_phone` VARCHAR(20) NULL,
+  `owner_email` VARCHAR(120) NULL,
+  `owner_address` VARCHAR(255) NULL,
   `owner_type` ENUM('purohit', 'partner', 'promo') NOT NULL DEFAULT 'purohit',
   `upi_or_bank` VARCHAR(150) NULL,
   `bank_account_holder` VARCHAR(120) NULL,
@@ -453,12 +455,33 @@ CREATE TABLE `referral_codes` (
   `used_count` INT UNSIGNED NOT NULL DEFAULT 0,
   `total_sales_generated` DECIMAL(12,2) NOT NULL DEFAULT 0.00,
   `total_commission_earned` DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+  `total_commission_paid` DECIMAL(12,2) NOT NULL DEFAULT 0.00,
   `is_active` TINYINT(1) NOT NULL DEFAULT 1,
   `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   `updated_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_referral_codes_code` (`code`),
   KEY `idx_referral_codes_active` (`is_active`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- -------------------------------------------------------------
+-- 17C. PUROHIT_PAYOUTS (Brahman Commission Settlement History)
+-- -------------------------------------------------------------
+DROP TABLE IF EXISTS `purohit_payouts`;
+CREATE TABLE `purohit_payouts` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `referral_code_id` BIGINT UNSIGNED NOT NULL,
+  `amount` DECIMAL(12,2) NOT NULL,
+  `payout_mode` ENUM('bank_transfer', 'upi', 'razorpay_payout', 'cash') NOT NULL DEFAULT 'bank_transfer',
+  `reference_no` VARCHAR(120) NULL,
+  `bank_snapshot` VARCHAR(255) NULL,
+  `notes` VARCHAR(255) NULL,
+  `paid_by_admin_id` BIGINT UNSIGNED NULL,
+  `paid_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  PRIMARY KEY (`id`),
+  KEY `idx_purohit_payouts_ref` (`referral_code_id`),
+  CONSTRAINT `fk_purohit_payouts_ref` FOREIGN KEY (`referral_code_id`) REFERENCES `referral_codes` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -------------------------------------------------------------

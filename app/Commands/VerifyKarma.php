@@ -36,7 +36,8 @@ class VerifyKarma extends BaseCommand
             'bengali_calendar_events'=> 'Bengali Calendar Events',
             'pincodes'               => 'Serviceable Pincodes',
             'coupons'                => 'Discount Coupons',
-            'referral_codes'         => 'Referral & Purohit Codes',
+            'referral_codes'         => 'Brahman Accounts & Referral Codes',
+            'purohit_payouts'        => 'Brahman Payout Settlements',
             'app_pages'              => 'Static & Policy Pages',
             'notifications'          => 'App Notifications',
             'orders'                 => 'Orders'
