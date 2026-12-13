@@ -56,7 +56,7 @@ class AdminSamagriController extends BaseApiController
             'default_qty'   => (int)($input['default_qty'] ?? 1),
             'min_qty'       => (int)($input['min_qty'] ?? 1),
             'max_qty'       => (int)($input['max_qty'] ?? 50),
-            'image_url'     => trim($input['image_url'] ?? 'https://karma.local/images/default-samagri.png'),
+            'image_url'     => trim($input['image_url'] ?? '') ?: '/images/puja_box.jpg',
             'stock_qty'     => (int)($input['stock_qty'] ?? 100),
             'sort_order'    => (int)($input['sort_order'] ?? 0),
             'is_featured'   => !empty($input['is_featured']) ? 1 : 0,

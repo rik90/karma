@@ -99,7 +99,7 @@
               <tr class="hover:bg-gray-50/50 transition item-row" data-category="<?= esc($item['category_name_en'] ?? '') ?>">
                 <td class="py-3.5 px-4">
                   <div class="flex items-center gap-3">
-                    <img src="<?= esc($item['image_url']) ?>" alt="<?= esc($item['name_en']) ?>" class="w-10 h-10 rounded-lg object-cover border border-gray-200 flex-shrink-0" onerror="this.src='https://images.unsplash.com/photo-1606293926075-69a00dbfde81?auto=format&fit=crop&w=200&q=80'">
+                    <img src="<?= esc(karma_asset_url($item['image_url'], 'images/puja_box.jpg')) ?>" alt="<?= esc($item['name_en']) ?>" class="w-10 h-10 rounded-lg object-cover border border-gray-200 flex-shrink-0" onerror="this.src='<?= base_url('images/puja_box.jpg') ?>'">
                     <div>
                       <div class="font-semibold text-gray-900 text-sm item-name-en"><?= esc($item['name_en']) ?></div>
                       <div class="text-karma-crimson font-medium bn-font text-xs item-name-bn"><?= esc($item['name_bn']) ?></div>

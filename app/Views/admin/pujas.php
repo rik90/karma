@@ -26,7 +26,7 @@
       <!-- Puja Master Strip -->
       <div class="p-5 border-b border-gray-100 flex flex-wrap items-center justify-between gap-4 bg-gray-50/50">
         <div class="flex items-center gap-4">
-          <img src="<?= esc($puja['icon_url']) ?>" alt="<?= esc($puja['name_en']) ?>" class="w-12 h-12 rounded-lg object-cover border border-gray-200 flex-shrink-0" onerror="this.src='https://images.unsplash.com/photo-1544717305-2782549b5136?w=150'">
+          <img src="<?= esc(karma_asset_url($puja['icon_url'], 'images/puja_box.jpg')) ?>" alt="<?= esc($puja['name_en']) ?>" class="w-12 h-12 rounded-lg object-contain bg-gray-100 p-1.5 border border-gray-200 flex-shrink-0" onerror="this.src='<?= base_url('images/puja_box.jpg') ?>'">
           <div>
             <div class="flex items-center gap-2">
               <span class="font-bold text-gray-900 text-base"><?= esc($puja['name_en']) ?></span>
@@ -449,7 +449,7 @@
           <label class="flex items-center justify-between p-2 rounded-lg hover:bg-gray-50 cursor-pointer border border-transparent hover:border-gray-200 transition">
             <div class="flex items-center gap-3">
               <input type="checkbox" name="addon_items[]" value="<?= $item['id'] ?>" class="addon-checkbox rounded border-gray-300 text-karma-crimson focus:ring-karma-crimson">
-              <img src="<?= esc($item['image_url']) ?>" class="w-8 h-8 rounded object-cover border border-gray-200 flex-shrink-0" onerror="this.src='https://images.unsplash.com/photo-1606293926075-69a00dbfde81?auto=format&fit=crop&w=100&q=80'">
+              <img src="<?= esc(karma_asset_url($item['image_url'], 'images/puja_box.jpg')) ?>" class="w-8 h-8 rounded object-cover border border-gray-200 flex-shrink-0" onerror="this.src='<?= base_url('images/puja_box.jpg') ?>'">
               <div>
                 <div class="font-semibold text-gray-900"><?= esc($item['name_en']) ?> <span class="text-karma-crimson bn-font font-medium">(<?= esc($item['name_bn']) ?>)</span></div>
                 <div class="text-[10px] text-gray-400">Step: <?= $item['step_qty'] ?> <?= esc($item['qty_suffix_en']) ?> • Stock: <?= $item['stock_qty'] ?></div>
@@ -509,7 +509,7 @@
       <div class="grid grid-cols-2 gap-3">
         <div>
           <label class="block font-semibold text-gray-700 mb-1">Icon URL</label>
-          <input type="text" name="icon_url" value="https://images.unsplash.com/photo-1544717305-2782549b5136?w=150" class="w-full border border-gray-200 rounded p-2 text-xs">
+          <input type="text" name="icon_url" value="/images/puja_box.jpg" class="w-full border border-gray-200 rounded p-2 text-xs">
         </div>
         <div>
           <label class="block font-semibold text-gray-700 mb-1">Sort Order</label>
@@ -627,7 +627,7 @@
         body: JSON.stringify(payload)
       });
       const data = await resp.json();
-      if (data.status === 'success') {
+      if (resp.ok && (data.success || data.status === 'success')) {
         window.location.reload();
       } else {
         alert(data.message || 'Error updating item');

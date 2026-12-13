@@ -249,7 +249,7 @@
             <div>
               <div class="flex items-start justify-between gap-4 mb-4">
                 <div class="w-14 h-14 rounded-xl bg-karma-softPink border border-karma-roseBorder/60 flex items-center justify-center overflow-hidden flex-shrink-0">
-                  <img src="<?= esc($p['icon_url']) ?>" alt="<?= esc($p['name_en']) ?>" class="w-10 h-10 object-contain" onerror="this.src='<?= base_url('images/karma-logo.png') ?>'">
+                  <img src="<?= esc(karma_asset_url($p['icon_url'], 'images/karma-logo.png')) ?>" alt="<?= esc($p['name_en']) ?>" class="w-10 h-10 object-contain" onerror="this.src='<?= base_url('images/karma-logo.png') ?>'">
                 </div>
                 <?php if ($p['starting_price'] !== null): ?>
                   <span class="px-2.5 py-1 rounded-full bg-rose-50 text-karma-crimson text-xs font-bold">
@@ -347,7 +347,7 @@
           <?php foreach ($kriyaPackages as $pkg): ?>
             <div class="rounded-xl border border-gray-200 overflow-hidden bg-white shadow-xs hover:shadow-md transition flex flex-col justify-between">
               <div>
-                <img src="<?= esc($pkg['banner_url']) ?>" alt="<?= esc($pkg['title_en']) ?>" class="w-full h-36 object-cover bg-gray-100" onerror="this.style.display='none'">
+                <img src="<?= esc(karma_asset_url($pkg['banner_url'], 'images/puja_box.jpg')) ?>" alt="<?= esc($pkg['title_en']) ?>" class="w-full h-36 object-cover bg-gray-100" onerror="this.src='<?= base_url('images/puja_box.jpg') ?>'">
                 <div class="p-4">
                   <div class="text-[11px] font-semibold text-karma-crimson uppercase"><?= (int)$pkg['item_count'] ?> <?= $isBn ? 'টি উপকরণ' : 'Sacred Items' ?></div>
                   <h3 class="font-bold text-gray-900 text-sm mt-1"><?= esc($isBn ? $pkg['title_bn'] : $pkg['title_en']) ?></h3>
@@ -375,7 +375,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <?php foreach ($samagriItems as $item): ?>
             <div class="p-4 rounded-xl border border-gray-200 bg-white flex items-center gap-4 shadow-xs">
-              <img src="<?= esc($item['image_url']) ?>" alt="<?= esc($item['name_en']) ?>" class="w-16 h-16 rounded-lg object-cover border border-gray-100 flex-shrink-0" onerror="this.src='<?= base_url('images/karma-logo.png') ?>'">
+              <img src="<?= esc(karma_asset_url($item['image_url'], 'images/puja_box.jpg')) ?>" alt="<?= esc($item['name_en']) ?>" class="w-16 h-16 rounded-lg object-cover border border-gray-100 flex-shrink-0" onerror="this.src='<?= base_url('images/puja_box.jpg') ?>'">
               <div class="flex-1 min-w-0">
                 <div class="font-bold text-gray-900 text-sm truncate"><?= esc($isBn ? $item['name_bn'] : $item['name_en']) ?></div>
                 <div class="text-xs text-karma-crimson font-bold mt-0.5">

@@ -1,15 +1,18 @@
 <?php
 
 /**
- * The goal of this file is to allow developers a location
- * where they can overwrite core procedural functions and
- * replace them with their own. This file is loaded during
- * the bootstrap process and is called during the framework's
- * execution.
- *
- * This can be looked at as a `master helper` file that is
- * loaded early on, and may also contain additional functions
- * that you'd like to use throughout your entire application
- *
- * @see: https://codeigniter.com/user_guide/extending/common.html
+ * Global Karma helper functions automatically loaded by CodeIgniter 4.
  */
+if (!function_exists('karma_asset_url')) {
+    function karma_asset_url(?string $path, string $fallback = 'images/puja_box.jpg'): string
+    {
+        $clean = trim((string)$path);
+        if ($clean === '' || str_contains($clean, 'unsplash.com') || str_contains($clean, 'karma.local')) {
+            return base_url($fallback);
+        }
+        if (str_starts_with($clean, 'http://') || str_starts_with($clean, 'https://') || str_starts_with($clean, 'data:')) {
+            return $clean;
+        }
+        return base_url(ltrim($clean, '/'));
+    }
+}

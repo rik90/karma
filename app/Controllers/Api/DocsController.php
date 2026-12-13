@@ -13,6 +13,7 @@ class DocsController extends Controller
     public function index()
     {
         $specUrl = site_url('api/docs/openapi.json');
+        $faviconUrl = base_url('favicon.png');
         return <<<HTML
 <!DOCTYPE html>
 <html lang="en">
@@ -20,7 +21,7 @@ class DocsController extends Controller
   <meta charset="UTF-8">
   <title>Karma (কর্ম) REST API Documentation</title>
   <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5.11.0/swagger-ui.css" />
-  <link rel="icon" type="image/png" href="https://images.unsplash.com/photo-1603555501671-8f96b3fce8b4?w=32" />
+  <link rel="icon" type="image/png" href="{$faviconUrl}" />
   <style>
     body { margin: 0; background: #fafafa; font-family: Inter, sans-serif; }
     .topbar { background-color: #0B0B0B !important; }

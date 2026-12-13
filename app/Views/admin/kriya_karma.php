@@ -52,7 +52,7 @@
         <!-- Package Header Strip -->
         <div class="p-5 border-b border-gray-100 flex flex-wrap items-center justify-between gap-4 bg-gray-50/50">
           <div class="flex items-center gap-4">
-            <img src="<?= esc($pkg['banner_url'] ?? $pkg['banner_image_url'] ?? 'https://images.unsplash.com/photo-1606293926075-69a00dbfde81?auto=format&fit=crop&w=400&q=80') ?>" alt="<?= esc($pkg['title_en']) ?>" class="w-16 h-16 rounded-xl object-cover border border-gray-200 flex-shrink-0">
+            <img src="<?= esc(karma_asset_url($pkg['banner_url'] ?? $pkg['banner_image_url'] ?? null, 'images/puja_box.jpg')) ?>" alt="<?= esc($pkg['title_en']) ?>" class="w-16 h-16 rounded-xl object-cover border border-gray-200 flex-shrink-0">
             <div>
               <div class="flex items-center gap-2">
                 <span class="font-bold text-gray-900 text-lg"><?= esc($pkg['title_en']) ?></span>
