@@ -13,6 +13,7 @@ class DocsController extends Controller
     public function index()
     {
         $specUrl = site_url('api/docs/openapi.json');
+        $adminUrl = site_url('admin/login');
         $faviconUrl = base_url('favicon.png');
         return <<<HTML
 <!DOCTYPE html>
@@ -79,7 +80,7 @@ class DocsController extends Controller
     </h1>
     <div class="karma-nav">
       <a href="{$specUrl}" target="_blank">Download OpenAPI JSON</a>
-      <a href="{$_SERVER['SCRIPT_NAME']}/../../admin" class="admin-btn">Web Admin Panel &rarr;</a>
+      <a href="{$adminUrl}" class="admin-btn">Web Admin Panel &rarr;</a>
     </div>
   </div>
   <div id="swagger-ui"></div>
@@ -111,7 +112,10 @@ HTML;
      */
     public function openApiJson()
     {
-        $baseUrl = base_url('api/v1');
+        $baseUrl = rtrim(base_url('api/v1'), '/');
+        $isLocal = str_contains($baseUrl, 'localhost')
+            || str_contains($baseUrl, '127.0.0.1')
+            || str_contains($baseUrl, '.local');
 
         $spec = [
             'openapi' => '3.0.3',
@@ -121,7 +125,10 @@ HTML;
                 'version'     => '1.0.0',
             ],
             'servers' => [
-                ['url' => $baseUrl, 'description' => 'Local Development Server'],
+                [
+                    'url'         => $baseUrl,
+                    'description' => $isLocal ? 'Local Development Server' : 'Live Server (Production)',
+                ],
             ],
             'tags' => [
                 ['name' => 'Localization & Config', 'description' => 'Dynamic UI strings (EN & BN), SLA banners, and Pincode delivery rules'],
