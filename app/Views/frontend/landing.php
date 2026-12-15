@@ -456,8 +456,14 @@
         </div>
       </div>
 
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-gray-500">
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-gray-500">
         <div>&copy; <?= date('Y') ?> Karma (কর্ম). All rights reserved.</div>
+        <div class="flex items-center gap-2 text-gray-400">
+          <span><?= $isBn ? 'পাওয়ার্ড বাই' : 'Powered by' ?></span>
+          <span class="inline-flex items-center bg-white px-2.5 py-1 rounded-md border border-gray-700/40">
+            <img src="<?= base_url('images/uniquales-logo.png') ?>" alt="Uniquales" class="h-4 w-auto object-contain">
+          </span>
+        </div>
         <div>Prepaid UPI / QR Accepted • Serviceable Across Listed Pincodes</div>
       </div>
     </div>
