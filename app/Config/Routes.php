@@ -103,10 +103,12 @@ $routes->group('api/v1', static function ($routes) {
         $routes->delete('profile/addresses/(:num)', 'Api\V1\AuthController::deleteAddress/$1');
     });
 
-    // Admin REST API Routes
-    $routes->group('admin', static function ($routes) {
-        // Admin Auth
-        $routes->post('auth/login', 'Api\V1\Admin\AdminAuthController::login');
+    // Admin Auth Login (Unauthenticated)
+    $routes->post('admin/auth/login', 'Api\V1\Admin\AdminAuthController::login');
+
+    // Admin REST API Routes (Protected by AdminAuthFilter: Bearer JWT or Web Admin Session)
+    $routes->group('admin', ['filter' => 'adminAuth'], static function ($routes) {
+        // Admin Auth Profile
         $routes->get('auth/me', 'Api\V1\Admin\AdminAuthController::me');
 
         // Admin Management Endpoints

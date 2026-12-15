@@ -37,6 +37,7 @@ class Filters extends BaseFilters
         'customerAuth'  => \App\Filters\CustomerAuthFilter::class,
         'adminAuth'     => \App\Filters\AdminAuthFilter::class,
         'customCors'    => \App\Filters\CorsFilter::class,
+        'throttle'      => \App\Filters\ThrottleFilter::class,
     ];
 
     /**
@@ -111,5 +112,10 @@ class Filters extends BaseFilters
      *
      * @var array<string, array<string, list<string>>>
      */
-    public array $filters = [];
+    public array $filters = [
+        'throttle' => [
+            'before' => ['api/*', 'admin/login'],
+            'after'  => ['api/*'],
+        ],
+    ];
 }
