@@ -14,7 +14,7 @@ class VerifyKarma extends BaseCommand
     public function run(array $params)
     {
         CLI::write("========================================================", 'red');
-        CLI::write("     KARMA (কর্ম) COMPLETE SYSTEM VERIFICATION", 'yellow');
+        CLI::write("     KARMA (কর্মা) COMPLETE SYSTEM VERIFICATION", 'yellow');
         CLI::write("========================================================\n", 'red');
 
         $db = \Config\Database::connect();

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Invoice #<?= esc($order['order_number']) ?> — Karma (কর্ম)</title>
+  <title>Invoice #<?= esc($order['order_number']) ?> — Karma (কর্মা)</title>
   
   <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>?v=2">
@@ -61,14 +61,14 @@
     <!-- Header -->
     <div class="flex items-start justify-between border-b border-gray-200 pb-6 mb-6">
       <div class="flex items-center gap-3">
-        <img src="<?= base_url('images/karma-logo.png') ?>" alt="Karma কর্ম" class="w-12 h-12 rounded-xl shadow-xs flex-shrink-0 object-contain">
+        <img src="<?= base_url('images/karma-logo.png') ?>" alt="Karma কর্মা" class="w-12 h-12 rounded-xl shadow-xs flex-shrink-0 object-contain">
         <div>
           <div class="text-xl font-bold text-gray-900 tracking-tight flex items-center gap-1.5">
             <span>Karma</span>
-            <span class="text-karma-crimson bn-font">(কর্ম)</span>
+            <span class="text-karma-crimson bn-font">(কর্মা)</span>
           </div>
           <div class="text-gray-500 text-[11px] font-medium">Dashakarma Puja Kit & Samagri Delivery</div>
-          <div class="text-gray-400 text-[10px]">Kolkata, West Bengal • Support: +91 98765 43210</div>
+          <div class="text-gray-400 text-[10px]">Kolkata, West Bengal • Support: +91 99320 76247</div>
         </div>
       </div>
       <div class="text-right">
@@ -185,7 +185,7 @@
     </div>
 
     <div class="mt-6 text-center text-[10px] text-gray-400">
-      Thank you for choosing Karma (কর্ম) for your auspicious ceremony! • www.karma.local
+      Thank you for choosing Karma (কর্মা) for your auspicious ceremony! • karmaonline.in
     </div>
 
   </div>

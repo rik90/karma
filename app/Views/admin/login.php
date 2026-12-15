@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Login — Karma (কর্ম)</title>
+  <title>Admin Login — Karma (কর্মা)</title>
   
   <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>?v=2">
@@ -37,8 +37,8 @@
     <div class="absolute -right-12 -top-12 w-40 h-40 bg-karma-crimson/10 rounded-full blur-2xl pointer-events-none"></div>
     
     <div class="text-center mb-8">
-      <img src="<?= base_url('images/karma-logo.png') ?>" alt="Karma কর্ম" class="w-20 h-20 rounded-full mx-auto mb-4 shadow-xl shadow-karma-crimson/25 object-contain">
-      <h1 class="text-2xl font-bold tracking-tight">Karma <span class="text-karma-crimson">(কর্ম)</span></h1>
+      <img src="<?= base_url('images/karma-logo.png') ?>" alt="Karma কর্মা" class="w-20 h-20 rounded-full mx-auto mb-4 shadow-xl shadow-karma-crimson/25 object-contain">
+      <h1 class="text-2xl font-bold tracking-tight">Karma <span class="text-karma-crimson">(কর্মা)</span></h1>
       <p class="text-xs text-gray-400 mt-1">Dashakarma Puja Kit & Samagri Admin Portal</p>
     </div>
 

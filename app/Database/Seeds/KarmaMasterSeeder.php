@@ -136,7 +136,7 @@ class KarmaMasterSeeder extends Seeder
         $translations = [
             // Welcome & Common
             ['lang' => 'en', 'namespace' => 'welcome', 'translation_key' => 'welcome.title', 'translation_value' => 'Welcome to Karma'],
-            ['lang' => 'bn', 'namespace' => 'welcome', 'translation_key' => 'welcome.title', 'translation_value' => 'কর্মে আপনাকে স্বাগতম'],
+            ['lang' => 'bn', 'namespace' => 'welcome', 'translation_key' => 'welcome.title', 'translation_value' => 'কর্মায় আপনাকে স্বাগতম'],
             ['lang' => 'en', 'namespace' => 'welcome', 'translation_key' => 'welcome.subtitle', 'translation_value' => 'Your most trusted Dashakarma Kit delivery Partner'],
             ['lang' => 'bn', 'namespace' => 'welcome', 'translation_key' => 'welcome.subtitle', 'translation_value' => 'আপনার সবচেয়ে বিশ্বস্ত দশকর্মা সামগ্রী ডেলিভারি পার্টনার'],
             ['lang' => 'en', 'namespace' => 'welcome', 'translation_key' => 'welcome.choose_language', 'translation_value' => 'Choose your Language'],

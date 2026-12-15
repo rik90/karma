@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><?= esc($puja['name_en']) ?> — Samagri Checklist | Karma (কর্ম)</title>
+  <title><?= esc($puja['name_en']) ?> — Samagri Checklist | Karma (কর্মা)</title>
   <link rel="icon" type="image/png" href="<?= base_url('favicon.png') ?>">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
@@ -24,10 +24,10 @@
   <div class="max-w-3xl mx-auto bg-white rounded-2xl border border-gray-200 p-8 shadow-sm">
     <div class="flex items-center justify-between border-b border-gray-200 pb-5 mb-6">
       <div class="flex items-center gap-3">
-        <img src="<?= base_url('images/karma-logo.png') ?>" alt="Karma কর্ম" class="w-12 h-12 rounded-full object-contain">
+        <img src="<?= base_url('images/karma-logo.png') ?>" alt="Karma কর্মা" class="w-12 h-12 rounded-full object-contain">
         <div>
           <h1 class="text-xl font-bold text-gray-900"><?= esc($puja['name_en']) ?> <span class="text-[#D61F3C] bn-font">(<?= esc($puja['name_bn']) ?>)</span></h1>
-          <p class="text-[11px] text-gray-500">Official Dashakarma Puja Samagri Checklist • Karma (কর্ম)</p>
+          <p class="text-[11px] text-gray-500">Official Dashakarma Puja Samagri Checklist • Karma (কর্মা)</p>
         </div>
       </div>
       <div class="text-right text-[11px] text-gray-400">

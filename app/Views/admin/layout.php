@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><?= esc($title ?? 'Admin Panel') ?> — Karma (কর্ম)</title>
+  <title><?= esc($title ?? 'Admin Panel') ?> — Karma (কর্মা)</title>
   
   <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>?v=2">
@@ -56,11 +56,11 @@
   <aside class="w-64 bg-karma-dark text-white flex flex-col flex-shrink-0 border-r border-gray-800">
     <!-- Brand Header -->
     <div class="h-16 flex items-center px-6 border-b border-gray-800 gap-3">
-      <img src="<?= base_url('images/karma-logo.png') ?>" alt="Karma কর্ম" class="w-10 h-10 rounded-full shadow-md flex-shrink-0 object-contain">
+      <img src="<?= base_url('images/karma-logo.png') ?>" alt="Karma কর্মা" class="w-10 h-10 rounded-full shadow-md flex-shrink-0 object-contain">
       <div>
         <div class="font-bold text-base tracking-wide flex items-center gap-1.5 text-white">
           <span>Karma</span>
-          <span class="text-karma-crimson text-sm bn-font font-bold">(কর্ম)</span>
+          <span class="text-karma-crimson text-sm bn-font font-bold">(কর্মা)</span>
         </div>
         <div class="text-[11px] text-gray-400">Dashakarma Admin</div>
       </div>

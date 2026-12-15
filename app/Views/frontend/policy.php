@@ -17,7 +17,7 @@
         : ($titles[$slug] ?? 'Privacy Policy');
     $supportPhone = $settings['support_phone'] ?? '+91 99320 76247';
   ?>
-  <title><?= esc($pageTitle) ?> — Karma (কর্ম)</title>
+  <title><?= esc($pageTitle) ?> — Karma (কর্মা)</title>
   <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>?v=2">
   <link rel="icon" type="image/png" sizes="32x32" href="<?= base_url('favicon.png') ?>?v=2">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -41,7 +41,7 @@
     <div class="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
       <a href="<?= site_url('/') ?>" class="flex items-center gap-2.5">
         <img src="<?= base_url('images/karma-logo.png') ?>" alt="Karma" class="w-9 h-9 rounded-full">
-        <span class="font-bold text-lg text-gray-900">Karma <span class="text-karma-crimson">(কর্ম)</span></span>
+        <span class="font-bold text-lg text-gray-900">Karma <span class="text-karma-crimson">(কর্মা)</span></span>
       </a>
       <a href="<?= site_url('/') ?>" class="text-xs font-semibold text-karma-crimson hover:underline">&larr; Back to Home</a>
     </div>
@@ -50,7 +50,7 @@
   <main class="max-w-4xl mx-auto px-4 py-10">
     <div class="bg-white rounded-2xl border border-karma-border p-8 shadow-xs space-y-5">
       <div class="border-b border-gray-100 pb-4">
-        <div class="text-xs font-bold uppercase tracking-wider text-karma-crimson">Karma (কর্ম) Legal &amp; Store Policies</div>
+        <div class="text-xs font-bold uppercase tracking-wider text-karma-crimson">Karma (কর্মা) Legal &amp; Store Policies</div>
         <h1 class="text-2xl font-bold text-gray-900 mt-1"><?= esc($pageTitle) ?></h1>
         <p class="text-xs text-gray-400 mt-1">Last updated: <?= date('F Y') ?> • Support Helpline: <?= esc($supportPhone) ?></p>
       </div>

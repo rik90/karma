@@ -20,7 +20,7 @@ class DocsController extends Controller
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Karma (কর্ম) REST API Documentation</title>
+  <title>Karma (কর্মা) REST API Documentation</title>
   <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5.11.0/swagger-ui.css" />
   <link rel="icon" type="image/png" href="{$faviconUrl}" />
   <style>
@@ -75,7 +75,7 @@ class DocsController extends Controller
 <body>
   <div class="karma-header">
     <h1>
-      <span>Karma (কর্ম)</span>
+      <span>Karma (কর্মা)</span>
       <span class="karma-badge">REST API v1</span>
     </h1>
     <div class="karma-nav">
@@ -120,7 +120,7 @@ HTML;
         $spec = [
             'openapi' => '3.0.3',
             'info' => [
-                'title'       => 'Karma (কর্ম) E-Commerce REST API',
+                'title'       => 'Karma (কর্মা) E-Commerce REST API',
                 'description' => 'Complete backend REST API for Karma Dashakarma Puja Kit & Samagri mobile app (Android & iOS) and Web Admin Panel.',
                 'version'     => '1.0.0',
             ],

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><?= $lang === 'bn' ? 'কর্ম (Karma) — বিশ্বস্ত দশকর্মা পূজা কিট ও সামগ্রী' : 'Karma (কর্ম) — Trusted Dashakarma Puja Kit & Samagri Delivery' ?></title>
+  <title><?= $lang === 'bn' ? 'কর্মা (Karma) — বিশ্বস্ত দশকর্মা পূজা কিট ও সামগ্রী' : 'Karma (কর্মা) — Trusted Dashakarma Puja Kit & Samagri Delivery' ?></title>
   <meta name="description" content="Authentic Bengali Dashakarma Puja Kits, Homely & Idol Puja packages, Vedic Kriya Karma samagri, and custom list delivery across serviceable pincodes.">
 
   <!-- Favicon -->
@@ -66,11 +66,11 @@
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-gray-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <a href="<?= site_url('/') . ($isBn ? '?lang=bn' : '') ?>" class="flex items-center gap-2.5">
-        <img src="<?= base_url('images/karma-logo.png') ?>" alt="Karma কর্ম" class="w-10 h-10 rounded-full shadow-xs object-contain">
+        <img src="<?= base_url('images/karma-logo.png') ?>" alt="Karma কর্মা" class="w-10 h-10 rounded-full shadow-xs object-contain">
         <div>
           <div class="font-bold text-lg leading-tight tracking-tight flex items-center gap-1.5 text-gray-900">
             <span>Karma</span>
-            <span class="text-karma-crimson bn-font">(কর্ম)</span>
+            <span class="text-karma-crimson bn-font">(কর্মা)</span>
           </div>
           <div class="text-[11px] text-gray-500 font-medium hidden sm:block">
             <?= $isBn ? 'দশকর্মা পূজা কিট ও সামগ্রী' : 'Trusted Dashakarma Partner' ?>
@@ -160,7 +160,7 @@
       <div class="lg:col-span-5">
         <div class="bg-white rounded-2xl border border-karma-roseBorder p-6 shadow-xl relative">
           <div class="flex flex-col items-center text-center pb-5 border-b border-gray-100">
-            <img src="<?= base_url('images/karma-calligraphy.png') ?>" alt="কর্ম" class="h-28 object-contain mb-3">
+            <img src="<?= base_url('images/karma-calligraphy.png') ?>" alt="কর্মা" class="h-28 object-contain mb-3">
             <div class="text-xs font-semibold uppercase tracking-widest text-gray-400">
               <?= $isBn ? 'শুদ্ধতা ও ভক্তির প্রতীক' : 'Authentic Bengali Samagri Box' ?>
             </div>
@@ -396,7 +396,7 @@
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
       <img src="<?= base_url('images/karma-logo.png') ?>" alt="Karma" class="w-16 h-16 rounded-full mx-auto border-2 border-white/40 shadow-lg">
       <h2 class="text-2xl sm:text-3xl font-extrabold">
-        <?= $isBn ? 'আজই কর্ম (Karma) অ্যাপ ডাউনলোড করুন' : 'Order Faster with the Karma (কর্ম) App' ?>
+        <?= $isBn ? 'আজই কর্মা (Karma) অ্যাপ ডাউনলোড করুন' : 'Order Faster with the Karma (কর্মা) App' ?>
       </h2>
       <p class="text-sm text-rose-100 max-w-xl mx-auto">
         <?= $isBn
@@ -423,7 +423,7 @@
         <div class="md:col-span-2 space-y-3">
           <div class="flex items-center gap-2.5">
             <img src="<?= base_url('images/karma-logo.png') ?>" alt="Karma" class="w-9 h-9 rounded-full">
-            <span class="font-bold text-white text-base">Karma <span class="text-karma-crimson bn-font">(কর্ম)</span></span>
+            <span class="font-bold text-white text-base">Karma <span class="text-karma-crimson bn-font">(কর্মা)</span></span>
           </div>
           <p class="text-gray-400 max-w-md leading-relaxed">
             <?= $isBn
@@ -457,7 +457,7 @@
       </div>
 
       <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-gray-500">
-        <div>&copy; <?= date('Y') ?> Karma (কর্ম). All rights reserved.</div>
+        <div>&copy; <?= date('Y') ?> Karma (কর্মা). All rights reserved.</div>
         <div class="flex items-center gap-2 text-gray-400">
           <span><?= $isBn ? 'পাওয়ার্ড বাই' : 'Powered by' ?></span>
           <span class="inline-flex items-center bg-white px-2.5 py-1 rounded-md border border-gray-700/40">
