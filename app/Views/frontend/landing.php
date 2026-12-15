@@ -51,7 +51,7 @@
 <body class="bg-white text-gray-900 antialiased">
 
 <?php
-  $supportPhone = $settings['support_phone'] ?? '+91 98300 12345';
+  $supportPhone = $settings['support_phone'] ?? '+91 99320 76247';
   $supportWa    = preg_replace('/\D+/', '', (string)($settings['support_whatsapp'] ?? $supportPhone));
   if (strlen($supportWa) === 10) {
       $supportWa = '91' . $supportWa;

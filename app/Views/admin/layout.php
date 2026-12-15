@@ -133,6 +133,10 @@
         <h1 class="text-lg font-bold text-gray-900"><?= esc($title ?? 'Dashboard') ?></h1>
       </div>
       <div class="flex items-center gap-3 text-xs text-gray-500">
+        <a href="https://wa.me/919932076247" target="_blank" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-md font-medium transition">
+          <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+          <span>WhatsApp: +91 99320 76247</span>
+        </a>
         <span><?= date('l, d M Y') ?></span>
       </div>
     </header>

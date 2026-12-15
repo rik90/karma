@@ -15,7 +15,7 @@
     $pageTitle = !empty($page)
         ? ($lang === 'bn' ? $page['title_bn'] : $page['title_en'])
         : ($titles[$slug] ?? 'Privacy Policy');
-    $supportPhone = $settings['support_phone'] ?? '+91 98300 12345';
+    $supportPhone = $settings['support_phone'] ?? '+91 99320 76247';
   ?>
   <title><?= esc($pageTitle) ?> — Karma (কর্ম)</title>
   <link rel="icon" type="image/x-icon" href="<?= base_url('favicon.ico') ?>?v=2">

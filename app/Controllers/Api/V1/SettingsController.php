@@ -32,8 +32,8 @@ class SettingsController extends BaseApiController
             'delivery_sla_bn'         => $settings['delivery_sla_bn'] ?? '',
             'min_order_free_delivery' => (float)($settings['min_order_free_delivery'] ?? 999.00),
             'base_delivery_fee'       => (float)($settings['base_delivery_fee'] ?? 49.00),
-            'support_phone'           => $settings['support_phone'] ?? '+91 98300 12345',
-            'support_whatsapp'        => $settings['support_whatsapp'] ?? '+91 98300 12345',
+            'support_phone'           => $settings['support_phone'] ?? '+91 99320 76247',
+            'support_whatsapp'        => $settings['support_whatsapp'] ?? '+91 99320 76247',
             'maintenance_mode'        => ($settings['maintenance_mode'] ?? '0') === '1',
         ];
 

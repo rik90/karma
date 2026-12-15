@@ -101,7 +101,7 @@ class KarmaMasterSeeder extends Seeder
             ],
             [
                 'setting_key'   => 'support_phone',
-                'setting_value' => '+91 98300 12345',
+                'setting_value' => '+91 99320 76247',
                 'setting_type'  => 'string',
                 'description'   => 'Customer support phone number',
                 'is_public'     => 1,
@@ -110,7 +110,7 @@ class KarmaMasterSeeder extends Seeder
             ],
             [
                 'setting_key'   => 'support_whatsapp',
-                'setting_value' => '+91 98300 12345',
+                'setting_value' => '+91 99320 76247',
                 'setting_type'  => 'string',
                 'description'   => 'Customer support WhatsApp number',
                 'is_public'     => 1,
